@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-05-21T04:24:45.962287Z",
+  "source_dataset": "opendatalab/Sci-Base",
+  "source_url": "https://huggingface.co/datasets/opendatalab/Sci-Base",
+  "download_api": "https://datasets-server.huggingface.co/first-rows?dataset=opendatalab/Sci-Base&config=paper&split=train",
+  "config": "paper",
+  "split": "train",
+  "records": 10,
+  "storage_policy": "Small preview subset only. Full Sci-Base is intentionally not downloaded.",
+  "intended_use": "Candidate upstream corpus for scaling LuxAlign/Sci-Align extraction."
+}

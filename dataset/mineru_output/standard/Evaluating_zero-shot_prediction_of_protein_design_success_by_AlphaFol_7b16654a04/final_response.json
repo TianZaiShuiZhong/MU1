@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "f72208f334eecd81d6a28179cf21d215",
+  "data": {
+    "batch_id": "6354f572-edfe-4852-a83f-f9d8b03591ae",
+    "extract_result": [
+      {
+        "data_id": "Evaluating_zero-shot_prediction_of_protein_design_success_by_AlphaFol_7b16654a04",
+        "file_name": "Evaluating zero-shot prediction of protein design success by AlphaFold, ESMFold, and ProteinMPNN.pdf",
+        "state": "done",
+        "err_msg": "",
+        "full_zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-05-21/78fde812-edb7-4f32-a23f-dc7a32fc84d6.zip"
+      }
+    ]
+  }
+}

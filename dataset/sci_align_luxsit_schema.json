@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LuxAlign-Align-1K Sample Schema",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "paper_id",
+    "object_name",
+    "alignment_type",
+    "modality_source",
+    "source_span",
+    "aligned_entities",
+    "aligned_text",
+    "evidence",
+    "quality_tag"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "description": "Unique identifier for one alignment sample"
+    },
+    "paper_id": {
+      "type": "string",
+      "description": "Source paper or source bundle identifier"
+    },
+    "object_name": {
+      "type": "string",
+      "description": "Scientific object name used in the alignment"
+    },
+    "alignment_type": {
+      "type": "string",
+      "enum": [
+        "object_goal_alignment",
+        "method_result_alignment",
+        "mutation_function_alignment",
+        "figure_caption_alignment",
+        "table_text_alignment"
+      ]
+    },
+    "modality_source": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "table",
+          "figure",
+          "sequence",
+          "equation"
+        ]
+      },
+      "minItems": 1
+    },
+    "source_span": {
+      "type": "string",
+      "description": "Original evidence span or location hint from the source"
+    },
+    "aligned_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "aligned_text": {
+      "type": "string",
+      "description": "Normalized aligned statement"
+    },
+    "evidence": {
+      "type": "string",
+      "description": "Short explanation for the alignment decision"
+    },
+    "quality_tag": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "needs_review",
+        "excluded"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "figure_id": {
+      "type": "string"
+    },
+    "table_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "page_number": {
+      "type": "string"
+    },
+    "mineru_version": {
+      "type": "string"
+    },
+    "mineru_extraction_confidence": {
+      "type": "number"
+    },
+    "mineru_content_indices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "figure_image_path": {
+      "type": "string"
+    },
+    "table_image_path": {
+      "type": "string"
+    },
+    "source_bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "table_html": {
+      "type": "string"
+    },
+    "mineru_artifact_path": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

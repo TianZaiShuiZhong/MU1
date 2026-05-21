@@ -1,0 +1,2735 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.057,
+                0.036,
+                0.191,
+                0.054
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.772,
+                0.04,
+                0.926,
+                0.053
+            ],
+            "angle": 0,
+            "content": "www.nature.com/celldisc"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.057,
+                0.104,
+                0.237,
+                0.12
+            ],
+            "angle": 0,
+            "content": "ARTICLE OPEN",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.806,
+                0.101,
+                0.924,
+                0.116
+            ],
+            "angle": 0,
+            "content": "Check for updates",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.123,
+                0.845,
+                0.212
+            ],
+            "angle": 0,
+            "content": "A conditional protein diffusion model generates artificial programmable endonuclease sequences with enhanced activity"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.219,
+                0.858,
+                0.25
+            ],
+            "angle": 0,
+            "content": "Bingxin Zhou \\( ^{1,2,9} \\) , Lirong Zheng \\( ^{1,8,9✉} \\) , Banghao Wu \\( ^{1,3,9} \\) , Kai Yi \\( ^{4} \\) , Bozitao Zhong \\( ^{ID} \\)  \\( ^{1} \\) , Yang Tan \\( ^{1} \\) , Qian Liu \\( ^{3} \\) , Pietro Liò \\( ^{5✉} \\)  and Liang Hong \\( ^{1,2,6,7✉} \\)",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.057,
+                0.26,
+                0.192,
+                0.274
+            ],
+            "angle": 0,
+            "content": "© The Author(s) 2024",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.074,
+                0.306,
+                0.911,
+                0.516
+            ],
+            "angle": 0,
+            "content": "Deep learning-based methods for generating functional proteins address the growing need for novel biocatalysts, allowing for precise tailoring of functionalities to meet specific requirements. This advancement leads to the development of highly efficient and specialized proteins with diverse applications across scientific, technological, and biomedical fields. This study establishes a pipeline for protein sequence generation with a conditional protein diffusion model, namely CPDiffusion, to create diverse sequences of proteins with enhanced functions. CPDiffusion accommodates protein-specific conditions, such as secondary structures and highly conserved amino acids. Without relying on extensive training data, CPDiffusion effectively captures highly conserved residues and sequence features for specific protein families. We applied CPDiffusion to generate artificial sequences of Argonaute (Ago) proteins based on the backbone structures of wild-type (WT) Kurthia massiliensis Ago (KmAgo) and Pyrococcus furiosus Ago (PfAgo), which are complex multi-domain programmable endonucleases. The generated sequences deviate by up to nearly 400 amino acids from their WT templates. Experimental tests demonstrated that the majority of the generated proteins for both KmAgo and PfAgo show unambiguous activity in DNA cleavage, with many of them exhibiting superior activity as compared to the WT. These findings underscore CPDiffusion's remarkable success rate in generating novel sequences for proteins with complex structures and functions in a single step, leading to enhanced activity. This approach facilitates the design of enzymes with multi-domain molecular structures and intricate functions through in silico generation and screening, all accomplished without the need for supervision from labeled data.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.076,
+                0.527,
+                0.454,
+                0.541
+            ],
+            "angle": 0,
+            "content": "Cell Discovery; https://doi.org/10.1038/s41421-024-00728-2",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.586,
+                0.167,
+                0.597
+            ],
+            "angle": 0,
+            "content": "INTRODUCTION"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.598,
+                0.48,
+                0.801
+            ],
+            "angle": 0,
+            "content": "Deep learning-assisted functional protein design represents an innovative and promising approach that expedites and enhances the creation of novel proteins \\( ^{1,2} \\) . By harnessing the power of deep learning, researchers are empowered to generate novel proteins with bespoke functions tailored to specific criteria \\( ^{3-5} \\) . The integration of deep learning in generating novel proteins offers opportunities to produce proteins with highly desired properties, such as higher stability, stronger binding affinity, and greater enzymatic activity. The exceptional capability of deep learning to generate and refine a diverse array of potential protein structures pushes the boundaries of protein engineering and discovery to new horizons. This expansion in scope offers opportunities for the creation of proteins with unique and valuable functionalities. Meanwhile, generating novel protein sequences of specific functions significantly augments researchers' options, enabling the possibility of identifying protein candidates with superior",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.585,
+                0.928,
+                0.803
+            ],
+            "angle": 0,
+            "content": "activity and stability. Furthermore, the pool of diverse generated novel protein sequences enriches the library of the studied protein family over limited natural sequences. Such an augmentation not only supplements the resources available for the analysis and comprehension of proteins but also serves to provide an expanded group of protein templates for engineering toward enhanced functionality. At present, several prominent deep learning models have been applied in designing novel protein sequences of desired function \\( ^{6-9} \\) . One issue pertains to the extensive parameters of existing models, demanding a large amount of high-quality real-world data for training and fine-tuning, with substantial computational resources for deploying and inferencing. Meanwhile, extra efforts are required to experiment on the designed proteins by these models to discover a small subset of generated proteins that are soluble within buffers or display adequate bioactivity. Remarkably, the proteins tested in these researches tend to target relatively simple proteins",
+            "merge_prev": true
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.829,
+                0.927,
+                0.887
+            ],
+            "angle": 0,
+            "content": "\\( ^{1} \\) Institute of Natural Sciences, Shanghai Jiao Tong University, Shanghai, China.  \\( ^{2} \\) Shanghai National Center for Applied Mathematics (SJTU center), Shanghai Jiao Tong University, Shanghai, China.  \\( ^{3} \\) School of Life Sciences and Biotechnology, Shanghai Jiao Tong University, Shanghai, China.  \\( ^{4} \\) School of Mathematics and Statistics, University of New South Wales, Sydney, NSW, Australia.  \\( ^{5} \\) Department of Computer Science and Technology, University of Cambridge, Cambridge, UK.  \\( ^{6} \\) Zhangjiang Institute for Advanced Study, Shanghai Jiao Tong University, Shanghai, China.  \\( ^{7} \\) Shanghai Artificial Intelligence Laboratory, Shanghai, China.  \\( ^{8} \\) Present address: Department of Cell and Developmental Biology & Michigan Neuroscience Institute, University of Michigan Medical School, Ann Arbor, MI, USA.  \\( ^{9} \\) These authors contributed equally: Bingxin Zhou, Lirong Zheng, Banghao Wu.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.057,
+                0.888,
+                0.415,
+                0.899
+            ],
+            "angle": 0,
+            "content": "email: Irzheng@umich.edu; pl219@cam.ac.uk; hongl3liang@sjtu.edu.cn",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.056,
+                0.904,
+                0.378,
+                0.917
+            ],
+            "angle": 0,
+            "content": "Received: 2 August 2024 Accepted: 13 August 2024",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.057,
+                0.918,
+                0.276,
+                0.93
+            ],
+            "angle": 0,
+            "content": "Published online: 10 September 2024",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.807,
+                0.949,
+                0.926,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.413,
+                0.041,
+                0.493,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.037,
+                0.059,
+                0.049,
+                0.069
+            ],
+            "angle": 0,
+            "content": "2"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.107,
+                0.075,
+                0.121,
+                0.087
+            ],
+            "angle": 0,
+            "content": "a"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.123,
+                0.073,
+                0.655,
+                0.352
+            ],
+            "angle": 0,
+            "content": "```mermaid\ngraph TD\n    A[\"Original pAgo\"] --> B[\"step=0\"]\n    B --> C[\"step=t Forward Diffusion\"]\n    C --> D[\"step=T\"]\n    E[\"Generated pAgo\"] --> F[\"Sampling\"]\n    F --> G[\"Reverse Diffusion\"]\n    G --> H[\"step=0\"]\n    H --> I[\"step=t\"]\n    I --> J[\"step=T\"]\n    K[\"Functional Protein Synthesis And Characterization\"] --> L[\"Plasmid\"]\n    L --> M[\"Transfection\"]\n    M --> N[\"Expression Purification\"]\n    N --> O[\"Biochemical Assay\"]\n```",
+            "sub_type": "flowchart"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.658,
+                0.075,
+                0.671,
+                0.088
+            ],
+            "angle": 0,
+            "content": "d"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.675,
+                0.074,
+                0.907,
+                0.352
+            ],
+            "angle": 0,
+            "content": "```mermaid\ngraph TD\n    A[\"Transition Matrix\"] -->|f(H)| B[\"Secondary Structure\"]\n    C[\"RH + t\"] --> D[\"Transition Matrix\"]\n    E[\"Rf(H) + t\"] --> F[\"Secondary Structure\"]\n    G[\"f(RH + t)\"] --> H[\"Transition Matrix\"]\n    I[\"Backbone\"] --> J[\"Secondary Structure\"]\n```",
+            "sub_type": "flowchart"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.07,
+                0.358,
+                0.942,
+                0.472
+            ],
+            "angle": 0,
+            "content": "Fig. 1 Workflow of CPDiffusion for designing novel mesophilic pAgo sequences. Arrows show the information flow among different components. a The WT pAgo was processed to extract AA-level graph representation with biochemical and topological properties of the molecule (See Supplementary Data, Section 1). b At the forward diffusion process, every AA type in the pAgo protein was corrupted in T steps following some transition probability matrix to gradually reach uniform distribution (see Supplementary Data, Section 2.1). c The reverse diffusion process started from randomly sampling each AA across the 20 AA types with a uniform distribution, following a progressive denoising process. d The denoising process was guided by conditions, including the backbone template and secondary structure from the WT pAgo, and the transition matrix (see Supplementary Data, Section 2.2). In particular, the propagation function  \\( f(\\cdot) \\)  was fitted by an equivariant graph convolutional layer that guarantees SE(3) equivariance with arbitrary rotation R and translation t. e A set of protein sequences were sampled from the learned distribution at denoising step 0, which was then screened based on the predicted pLDDT by AlphaFold2 \\( ^{39} \\) . f The candidates were confirmed by wet experimental synthesis, characterization, and evaluation."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.07,
+                0.487,
+                0.495,
+                0.563
+            ],
+            "angle": 0,
+            "content": "in structure with a single domain, indicative of their simple functionality and obstacles generalizing to broader proteins or protein families. These collective challenges underscore the intricate nature of establishing new deep learning models to design novel sequences of proteins with multi-domain structures and complex functions.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.07,
+                0.563,
+                0.494,
+                0.802
+            ],
+            "angle": 0,
+            "content": "As an emerging tool for generating diverse samples from complex distributions\\(^{10-14}\\), denoising diffusion probabilistic models (DDPMs) stand out as natural and strong candidates for generating novel protein sequences. In the present task, identifying sequentially dissimilar proteins with desired structures or functions is of great significance. This requirement can be satisfied by the design philosophy of DDPMs, which assembles trainable neural network layers to progressively denoise artificial perturbations of defined noise distribution and reveal the original data distribution\\(^{9,15-19}\\). Through iterative denoising steps aligned with specific objectives, DDPMs unravel the implicit mapping rules connecting a protein's sequence and structure to its functions. Moreover, the denoising process can be conditioned on specific structural preferences or other characteristics of the protein of interest, guiding the output sampling distribution toward favorable directions. Consequently, a trained DDPM possesses the remarkable capability to generate diverse protein sequences conditioned by a set of desired properties tailored for the specific functionality.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.07,
+                0.802,
+                0.495,
+                0.93
+            ],
+            "angle": 0,
+            "content": "This study practiced the DDPM methodology to generate novel sequences for programmable endonucleases called prokaryotic Argonaute (pAgo) proteins. pAgo protein is a class of endonucleases that play a crucial role in DNA interference in prokaryotes, and has gained significant attention in the field of biotechnology and bioengineering \\( ^{20-25} \\) . Their remarkable ability to target and cleave specific single-strand DNA/RNA sequences has led to important applications in diagnostics, which enables the design of molecular diagnostic assays for detecting and quantifying nucleic acid sequences associated with pathogens",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.516,
+                0.486,
+                0.942,
+                0.93
+            ],
+            "angle": 0,
+            "content": "or cancer-related mutations \\( ^{21,23} \\) . These assays offer improved early detection and precise treatment of diseases. Moreover, pAgo proteins exhibit high affinity to substrates and specific recognition of target sequences, making them valuable tools for imaging \\( ^{26-28} \\)  and genes editing \\( ^{29} \\) . Mesophilic pAgo proteins are considered candidates for integration into isothermal nucleic acid-based detection and gene editing techniques \\( ^{25,30,31} \\) . However, their potential applicability is hindered by their low DNA cleavage activity. Thus, strategies are desired to enhance the enzymatic function of pAgo proteins at ambient conditions. In this context, we introduce a function-oriented design scheme using conditional protein diffusion (CPDiffusion) for sequence generation. CPDiffusion identifies a valid space of artificial pAgo sequences by learning implicit facilitation rules from a diverse set of data, including all different types of proteins with experimentally solved structures and a small set of approximately 700 wild-type (WT) pAgo proteins. We generated two sets of long Ago proteins based on the backbones of Kurthia massiliensis Ago (KmAgo) and Pyrococcus furiosus Ago (PfAgo) \\( ^{32,33} \\) . KmAgo is a mesophilic pAgo protein that can use both DNA and RNA as guide to cleave DNA and RNA, while PfAgo is a hyperthermophilic pAgo protein that can only use DNA as guide to cleave DNA and only functions at high temperatures in nature. Both of them have six structural domains and are nearly 800 amino acids in length. After an efficient training and screening procedure (Fig. 1), CPDiffusion delivers 27 novel artificial KmAgos (Km-APs) and 15 Pf-APs. They share 50%–70% similarity in sequence identity compared to the template WT. The sequence identity of APs is less than 40% compared to other WT proteins from NCBI (except for the template). Unlike classic rational design methods, the entire process of model training and inference requires minimum expert guidance. Yet, when optimizing on a particular protein, CPDiffusion learns to automatically identify highly conserved regions while letting the remaining regions be highly variant.",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.073,
+                0.949,
+                0.192,
+                0.96
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.858,
+                0.949,
+                0.941,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.504,
+                0.041,
+                0.584,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.95,
+                0.059,
+                0.96,
+                0.07
+            ],
+            "angle": 0,
+            "content": "3"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.072,
+                0.48,
+                0.351
+            ],
+            "angle": 0,
+            "content": "We validated the enzymatic function and thermostability of CPDiffusion-designed pAgo proteins by biophysical and biochemical assays. Protein expression and purification experiments revealed successful expression and solubility of all 27 Km-APs. Significantly, 24 Km-APs displayed single-strand DNA (ssDNA) cleavage activity, with 20 of these sequences demonstrating superior ssDNA cleavage activity compared to the WT KmAgo. Meanwhile, all 15 Pf-APs were expressed and soluble in the buffer, displaying unambiguous ssDNA cleavage activity at 45 °C, and the melting temperature shifts from 100 °C to 50 °C. Among these 15 Pf-APs, 6 Pf-APs (at 45 °C) exhibited even greater activity than WT PfAgo at 95 °C, with the enzymatic activity of the best Pf-AP being twice as high as that of the latter. The generation of novel programmable endonucleases by CPDiffusion with greatly enhanced activity at the ambient condition holds great practical value for easy-to-implement and high-throughput screening methods in gene editing and molecular diagnostics \\( ^{25,31,34} \\) . Moreover, the high success rate of CPDiffusion in generating novel sequences for large complex proteins, such as pAgo proteins with enzymatic function enhancement, represents a significant advancement in protein design and engineering for biomedical, biotechnological, and environmental applications.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.374,
+                0.121,
+                0.386
+            ],
+            "angle": 0,
+            "content": "RESULTS"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.386,
+                0.48,
+                0.652
+            ],
+            "angle": 0,
+            "content": "CPDiffusion trains a denoising diffusion model with 4 million learnable parameters from natural protein structures. The model assigns categorical noise distributions to amino acids (AAs) and learns their distribution via a conditional reverse diffusion. The overall construction of CPDiffusion is provided in the Materials and methods section and Supplementary Data, Sections 2 and 3. For baseline comparison, we trained a base model with ~20,000 crystal structures from CATH 4.2 \\( ^{35,36} \\) to learn sequence patterns from the conformation of protein structures. We validated the generative performance of the base model with the inverse folding task on several open test benchmarks spanning CATH 4.2, TS50, and T500. In the application of generating novel pAgo sequences, we trained CPDiffusion to learn the conservative patterns of Ago proteins on top of the general protein construction rules with WT proteins from CATH 4.2. We deliberately included a set of 693 WT proteins from the pAgo family to bias the model towards understanding pAgo proteins \\( ^{37} \\); the template protein used for generation was excluded from the full set of 694 pAgo datasets. The training with additional pAgo family proteins enhances the model's ability to generate sequences with desired AA composition patterns (Supplementary Data, Section 5).",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.652,
+                0.481,
+                0.93
+            ],
+            "angle": 0,
+            "content": "Compared to the existing baseline methods, CPDiffusion generates reliable sequences with higher recovery rates and better sequence diversity (Supplementary Data, Section 4). The additional conditions, such as secondary structure and transition matrix, further attribute to an enhancement of CPDiffusion in recovering the distribution of protein sequences (Supplementary Fig. S3). Particularly, in the case of design sequences for pAgo proteins, CPDiffusion exhibits a significant advantage over baseline methods, such as ProteinMPNN. It did a notably better job of preserving biologically meaningful AA properties for proteins, such as polar AAs. This property is pivotal for protein stability and protein-nucleic acid interactions (Supplementary Fig. S4), yet ProteinMPNN misgenerated many polar AAs with opposite charges, potentially damaging the functionality of the generated proteins. Furthermore, the trained CPDiffusion successfully generated the catalytic tetrads in the PIWI domain, whereas ProteinMPNN failed (Supplementary Figs. S5 and S6). Accurately generating catalytic tetrads is crucial for ensuring the functional integrity of the proteins in cleaving the target nucleic acids, and misgeneration of any AA within the tetrads designed for the studied pAgo proteins would directly result in failure of their function \\( ^{38} \\) .",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.072,
+                0.851,
+                0.084
+            ],
+            "angle": 0,
+            "content": "Screening workflow for generative Ago sequences"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.085,
+                0.927,
+                0.4
+            ],
+            "angle": 0,
+            "content": "The trained CPDiffusion was applied to generate 100 pAgo sequences guided by the KmAgo template with \\(< 70\\%\\) sequence identity to the template. An initial structure-based screening is next processed to reduce the experimental workload. Given the structural conservation of pAgo proteins, we adopted AlphaFold2\\(^{39}\\) to assess the quality of the new sequences by their structural prediction confidence with respect to the template KmAgo. Initially, the overall predicted Local Distance Difference Test (pLDDT) scores of the generated sequences were compared against each other, where the generated samples with their overall pLDDT scores lower than one standard deviation below the average performance among 100 samples were eliminated (Fig. 2a, top panel). Next, the residue-level discrepancies of generated samples and WT KmAgo were measured by \\(\\sigma(\\Delta pLDDT)\\) (Fig. 2a, middle panel) and count(|\\(\\Delta pLDDT| > 10\\)) (Fig. 2a, bottom panel), where \\(\\Delta pLDDT = pLDDT_{AP_i} - pLDDT_{WT}\\) describes per-residue pLDDT difference between the generated and WT KmAgo sequences. The former calculates the volatility of per-residue pLDDT difference between APs and the WT. As we desired sequences with a smaller inconsistency with their WT template, those with \\(\\sigma(\\Delta pLDDT)\\) exceeding one standard deviation above the average inconsistency were removed. The last criterion disposes sequences of more than 93 AA positions that have \\(\\Delta pLDDT\\) larger than 10. Similarly, the threshold 93 was taken from one standard deviation above the average.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.4,
+                0.927,
+                0.841
+            ],
+            "angle": 0,
+            "content": "The three initial screening criteria outlined above led to the exclusion of  \\( \\sim \\) 30 of 100 generated sequences. A more refined analysis was pursued subsequently by comparing the pLDDT scores of generated sequences and WT KmAgo at the residue level. Eventually, we selected 27 Km-APs (the sequences are listed in Supplementary Tables S5–S13) that exhibit high consistency in local structures (predicted by AlphaFold2) with WT KmAgo (Fig. 2b; Supplementary Figs. S8–S34). Example pLDDT curves of excluded APs are shown in Supplementary Figs. S35–S40 for comparison, where they all exhibit certain levels of local inconsistency. Additionally, the selected Km-APs underwent structural alignment with the WT KmAgo to confirm their structural similarity (Supplementary Fig. S42). The structural discrepancy was also quantified using Root Mean Square Deviation (RMSD) and Template Modeling (TM) scores (Supplementary Fig. S41), where the RMSD values of all 27 selected proteins compared with WT KmAgo are below 3 Å, falling within the resolution range typically observed in X-ray crystallography of pAgo protein \\( ^{38,40,41} \\) . Meanwhile, TM scores of all Km-APs are above 0.9, suggesting an identical 3D structure of the generated and WT KmAgo. The high structural consistency was not only observed in the 27 chosen Km-APs but also for all CPDiffusion-generated sequences. As summarized in Fig. 2c, both Km-APs (red) and CPDiffusion-generated raw sequences (yellow) exhibited low RMSD and high TM scores. In other words, the screening procedure selects the most confident protein sequences for testing rather than attempting to predict and filter out inactive samples. In addition to high structural consistency, the generated protein sequences also demonstrate high sequential diversity. As displayed in Fig. 2c (the right two panels), the 27 Km-APs are 50%–70% similar to WT KmAgo and 30%–40% similar to all WT proteins included in the NCBI Non-Redundant (NR) database \\( ^{42} \\) . Moreover, the pairwise identity among these generated Km-APs ranges from 40% to 70%. More detailed statistics can be found in Supplementary Figs. S44–S47.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.841,
+                0.929,
+                0.931
+            ],
+            "angle": 0,
+            "content": "The overall procedure of generating and screening remains the same for PfAgo. In total, we selected 15 Pf-APs from 50 generated sequences based on the WT PfAgo template (see Supplementary Data, Section 6.4). Similar to Km-APs, the 15 Pf-APs also exhibit high consistency in structure construction. All TM scores are above 0.97, and all RMSD scores are below 1 Å (Supplementary Fig. S83). The sequence identities are ~60% compared to WT PfAgo and",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.057,
+                0.949,
+                0.142,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.807,
+                0.949,
+                0.926,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.413,
+                0.041,
+                0.493,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.037,
+                0.059,
+                0.049,
+                0.07
+            ],
+            "angle": 0,
+            "content": "4"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.107,
+                0.074,
+                0.909,
+                0.165
+            ],
+            "angle": 0,
+            "content": "",
+            "sub_type": "bar"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.118,
+                0.169,
+                0.907,
+                0.259
+            ],
+            "angle": 0,
+            "content": "",
+            "sub_type": "bar"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.118,
+                0.257,
+                0.907,
+                0.358
+            ],
+            "angle": 0,
+            "content": "",
+            "sub_type": "bar"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.107,
+                0.379,
+                0.907,
+                0.457
+            ],
+            "angle": 0,
+            "content": "| Time Point | Km-APs (27) | WT KmAgo |\n| ---------- | ----------- | -------- |\n| 1          | 95          | 94       |\n| 2          | 85          | 83       |\n| 3          | 90          | 88       |\n| 4          | 88          | 86       |\n| 5          | 92          | 90       |\n| 6          | 87          | 85       |\n| 7          | 91          | 89       |\n| 8          | 89          | 87       |\n| 9          | 93          | 91       |\n| 10         | 86          | 84       |\n| 11         | 94          | 92       |\n| 12         | 84          | 82       |\n| 13         | 95          | 93       |\n| 14         | 83          | 81       |\n| 15         | 96          | 94       |\n| 16         | 82          | 80       |\n| 17         | 97          | 95       |\n| 18         | 81          | 79       |\n| 19         | 98          | 96       |\n| 20         | 80          | 78       |\n| 21         | 99          | 97       |\n| 22         | 82          | 80       |\n| 23         | 100         | 98       |\n| 24         | 83          | 81       |\n| 25         | 101         | 99       |\n| 26         | 84          | 82       |\n| 27         | 102         | 91       |\n| 28         | 85          | 83       |\n| 29         | 103         | 92       |\n| 30         | 86          | 84       |\n| 31         | 104         | 93       |\n| 32         | 87          | 85       |\n| 33         | 105         | 94       |\n| 34         | 88          | 86       |\n| 35         | 106         | 95       |\n| 36         | 89          | 87       |\n| 37         | 107         | 96       |\n| 38         | 90          | 88       |\n| 39         | 108         | 97       |\n| 40         | 91          | 90       |\n| 41         | 109         | 98       |\n| 42         | 92          | 91       |\n| 43         | 110         | 99       |\n| 44         | 93          | 92       |\n| 45         | 111         | 100      |\n| 46         | 94          | 93       |\n| 47         | 112         | 101      |\n| 48         | 95          | 94       |\n| 49         | 113         | 102      |\n| 50         | 96          | 95       |\n| 51         | 114         | 103      |\n| 52         | 97          | 104      |\n| 53         | 115         | 105      |\n| 54         | 98          | 106      |\n| 55         | 116         | 107      |\n| 56         | 99          | 108      |\n| 57         | 117         | 109      |\n| 58         | 100         | 110      |\n| 59         | 118         | 111      |\n| 60         | 101         | 112      |\n| 61         | 119         | 113      |\n| 62         | 102         | 114      |\n| 63         | 120         | 115      |\n| 64         | 103         | 116      |\n| 65         | 121         | 117      |\n| 66         | 104         | 118      |\n| 67         | 122         | 119      |\n| 68         | 105         | 120      |\n| 69         | 123         | 121      |\n| 70         | 106         | 122      |\n| 71         | 124         | 123      |\n| 72         | 107         | 124      |\n| 73         | 125         | 125      |\n| 74         | 108         | 126      |\n| 75         | 126         | 127      |\n| 76         | 109         | 128      |\n| 77         | 127         | 129      |\n| 78         | 130         | 130      |\n| 79         | 131         | 131      |\n| 80         | -           | -        |\n| Peak       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| High       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| Low        | -           | -        |\n| High       | -           | -        |\n| Low (Peak)| -           | -        |\n| Peak (Low)   \\u03e+03 (pLDDT)    \\u03e+04     \\u03e+05    \\u03e+06    \\u03e+07    \\u03e+08    \\u03e+09    \\u03e+0A    \\u03e+0A    \\u03e+0B    \\u03e+0B    \\u03e+0C    \\u03e+0C    \\u03e+0D    \\u03e+0D    \\u03e+0E    \\u03e+0E    \\u03e+0F    \\u03e+0F    \\u03e+0F    \\u03e+0G    \\u03e+0G    \\u03e+0H    \\u03e+0H    \\u03e+0H    \\u03e+0I    \\u03e+0I    \\u03e+0I    \\u03e+0J    \\u03e+0J    \\u03e+0J    \\u03e+0J    \\u03e+0K    \\u03e+0K    \\u03e+0K    \\u03e+0L    \\u03e+0L    \\u03e+0L    \\u03e+0L    \\u03e+0M    \\u03e+0M    \\u03e+0M    \\u03e+0M    \\u03e+0N    \\u03e+0N    \\u03e+0N    \\u03e+0N    \\u03e+0N    \\u03e+0O    \\u03e+0O    \\u03e+0O    \\u03e+0O    \\u03e+0O    \\u03e+0P    \\u03e+0P    \\u03e+0P    \\u03e+0P    \\u03e+0P    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u03e+0Q    \\u(Continued)",
+            "sub_type": "line"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.118,
+                0.457,
+                0.907,
+                0.529
+            ],
+            "angle": 0,
+            "content": "| AA index | σ(pLDDT) |\n| -------- | -------- |\n| 0        | 0        |\n| 100      | 0        |\n| 200      | 0        |\n| 300      | 0        |\n| 400      | 0        |\n| 500      | 0        |\n| 600      | 0        |\n| 700      | 0        |",
+            "sub_type": "line"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.107,
+                0.551,
+                0.907,
+                0.651
+            ],
+            "angle": 0,
+            "content": "",
+            "sub_type": "area"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.07,
+                0.663,
+                0.942,
+                0.812
+            ],
+            "angle": 0,
+            "content": "Fig. 2 Initial screening and sequence-based analysis for CPDiffusion-generated artificial KmAgo proteins. a The three steps for the initial screening of the generated 100 sequences (yellow). The excluded sequences at each step are colored in gray, and the final 27 Km-APs are highlighted in red. The filtering thresholds are displayed as dotted horizontal lines. The three panels from top to bottom visualize the protein-wise average pLDDT of generated KmAgo sequences (top), the average volatility of residue-level discrepancies between WT KmAgo and the generated KmAgo sequences (middle), and the count of AA sites with large residue-level pLDDT discrepancies (bottom). b Comparison of residue-wise pLDDT for WT KmAgo and the average Km-APs (upper panel, in red). The standard deviation of the pLDDT difference between WT KmAgo and Km-APs is displayed in the bottom panel. c Summary of the structure (the left two subplots) and sequence variance (the right two subplots) for generated KmAgo sequences. The RMSD values (first subplot) and TM scores (second subplot) of the 27 Km-APs (in red) and 100 generated sequences (in yellow) with respect to WT KmAgo indicate an overall consistency of the AlphaFold2-predicted structures between generated sequences and WT KmAgo, with a few outliers in the group of 100 generated sequences. For the 27 Km-APs, their sequence identity (third subplot) ranges from 50% to 70% compared to WT KmAgo (red) and from 30% to 45% compared to all WT proteins in the NCBI NR database (yellow). Moreover, their pairwise sequence identities (fourth subplot) are below 40% to 80%, with the majority falling near 50%."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.071,
+                0.825,
+                0.495,
+                0.864
+            ],
+            "angle": 0,
+            "content": "~40% compared to non-PfAgo proteins (Supplementary Figs. S86–S88). The sequences for experimental examination are listed in Supplementary Tables S19–S23.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.071,
+                0.875,
+                0.482,
+                0.901
+            ],
+            "angle": 0,
+            "content": "Experimental assessment of artificial proteins on solubility, activity, and thermostability"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.071,
+                0.901,
+                0.495,
+                0.926
+            ],
+            "angle": 0,
+            "content": "The previous screening procedure returned 27 Km-APs that exhibit consistent structures with WT KmAgo (Fig. 3a, b) and",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.517,
+                0.825,
+                0.942,
+                0.927
+            ],
+            "angle": 0,
+            "content": "satisfying diversity at the sequence level. Wet-lab experiments were then proceeded to evaluate the expression, single-strand DNA (ssDNA) cleavage activity, and thermostability of these Km-APs. Protein expression was assessed using a polyG linker fused with green fluorescence protein (GFP) for each Km-AP. Under buffer conditions, all 27 Km-APs displayed notable green fluorescence signals (Fig. 3c), indicating successful expression and solubility. We conducted synchrotron small-angle X-ray",
+            "merge_prev": true
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.073,
+                0.949,
+                0.192,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.858,
+                0.949,
+                0.942,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.504,
+                0.041,
+                0.584,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.95,
+                0.059,
+                0.96,
+                0.07
+            ],
+            "angle": 0,
+            "content": "5"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.097,
+                0.075,
+                0.528,
+                0.216
+            ],
+            "angle": 0,
+            "content": "3D protein structure visualization with colored ribbons and a zoomed-in inset showing labeled residues (D713, D527, E562) without any text or symbols beyond labels.",
+            "sub_type": "natural_image"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.549,
+                0.078,
+                0.567,
+                0.094
+            ],
+            "angle": 0,
+            "content": "b"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.549,
+                0.121,
+                0.882,
+                0.165
+            ],
+            "angle": 0,
+            "content": "1 118 155 256 333 511 737\nN L1 PAZ L2 MID PIWI",
+            "sub_type": "text_image"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.098,
+                0.219,
+                0.114,
+                0.232
+            ],
+            "angle": 0,
+            "content": "C"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.093,
+                0.234,
+                0.891,
+                0.324
+            ],
+            "angle": 0,
+            "content": "WT AP1 AP2 AP3 AP4 AP5 AP6 AP7 AP8 AP9 AP10 AP11 AP12 AP13 AP14 AP15 AP16 AP17 AP18 AP19 AP20 AP21 AP22 AP23 AP24 AP25 AP26 AP27",
+            "sub_type": "text_image"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.098,
+                0.339,
+                0.114,
+                0.354
+            ],
+            "angle": 0,
+            "content": "d"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.102,
+                0.35,
+                0.877,
+                0.432
+            ],
+            "angle": 0,
+            "content": "```mermaid\ngraph LR\n    A[\"Green GNA\"] --> B[\"gDNA binding\"]\n    B --> C[\"tDNA binding\"]\n    C --> D[\"tDNA cleavage\"]\n    D --> E[\"tDNA release\"]\n```",
+            "sub_type": "flowchart"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.099,
+                0.449,
+                0.114,
+                0.46
+            ],
+            "angle": 0,
+            "content": "e"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.108,
+                0.452,
+                0.531,
+                0.596
+            ],
+            "angle": 0,
+            "content": "| Sample   | WT   | KmAP (27) |\n| -------- | ---- | --------- |\n| WT       | 1.0  |           |\n| KmAP1    |      | 4.3       |\n| KmAP2    |      | 5.0       |\n| KmAP3    | 1.3  |           |\n| KmAP4    |      | 2.0       |\n| KmAP5    |      | 3.7       |\n| KmAP6    |      |           |\n| KmAP7    |      | 5.2       |\n| KmAP8    |      |           |\n| KmAP9    | 0.3  |           |\n| KmAP10   |      | 4.3       |\n| KmAP11   |      |           |\n| KmAP12   | 1.4  |           |\n| KmAP13   |      | 2.1       |\n| KmAP14   |      | 4.1       |\n| KmAP15   | 1.1  |           |\n| KmAP16   |      | 5.7       |\n| KmAP17   | 0.3  |           |\n| KmAP18   |      | 3.3       |\n| KmAP19   |      |           |\n| KmAP20   | 0.0  |           |\n| KmAP21   | 1.3  |           |\n| KmAP22   |      | 7.2       |\n| KmAP23   |      | 8.1       |\n| KmAP24   |      | 8.6       |\n| KmAP25   |      | 4.8       |\n| KmAP26   |      | 7.2       |\n| KmAP27   | 0.9  |           |\n| KmAP28   |      | 3.2       |",
+            "sub_type": "bar"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.653,
+                0.449,
+                0.668,
+                0.463
+            ],
+            "angle": 0,
+            "content": "g"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.553,
+                0.454,
+                0.888,
+                0.59
+            ],
+            "angle": 0,
+            "content": "| Category | Percentage (%) |\n| :--- | :--- |\n| Enhanced Thermostability | 10/27 |\n| Enhanced Cleavage Activity | 20/27 |\n| Cleavage Activity | 24/27 |\n| Expression | 27/27 |",
+            "sub_type": "bar"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.099,
+                0.597,
+                0.108,
+                0.612
+            ],
+            "angle": 0,
+            "content": "f"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.105,
+                0.608,
+                0.882,
+                0.762
+            ],
+            "angle": 0,
+            "content": "| Strain | WT KmAgo - 2 minutes | Km-AP - 2 minutes | WT KmAgo - 5 minutes | Km-AP - 5 minutes |\n|--------|------------------------|---------------------|------------------------|---------------------|\n| WT     | 0.4                    | -                   | 0.2                    | -                   |\n| Km-AP1 | -                      | 0.3                 | -                      | 0.4                 |\n| Km-AP2 | -                      | -                   | -                      | -                   |\n| Km-AP3 | -                      | 0.9                 | -                      | 0.4                 |\n| Km-AP4 | -                      | 0.2                 | 0.1                    | -                   |\n| Km-AP5 | -                      | 0.9                 | -                      | 0.3                 |\n| Km-AP6 | -                      | -                   | -                      | -                   |\n| Km-AP7 | -                      | 0.2                 | -                      | 0.1                 |\n| Km-AP8 | -                      | -                   | -                      | -                   |\n| Km-AP9 | -                      | -                   | -                      | -                   |\n| Km-AP10| -                      | 0.2                 | -                      | -                   |\n| Km-AP11| -                      | 1.1                 | -                      | 0.1                 |\n| Km-AP12| -                      | -                   | -                      | -                   |\n| Km-AP13| -                      | 0.6                 | -                      | 0.1                 |\n| Km-AP14| -                      | 0.7                 | -                      | 0.3                 |\n| Km-AP15| -                      | 0.7                 | -                      | 0.3                 |\n| Km-AP16| -                      | 0.2                 | -                      | 0.1                 |\n| Km-AP17| -                      | 0.1                 | -                      | 0.1                 |\n| Km-AP18| -                      | -                   | -                      | 0.1                 |\n| Km-AP19| -                      | -                   | -                      | -                   |\n| Km-AP20| -                      | 0.5                 | -                      | 0.4                 |\n| Km-AP21| -                      | 0.1                 | -                      | -                   |\n| Km-AP22| -                      | 0.1                 | -                      | -                   |\n| Km-AP23| -                      | 0.4                 | -                      | 0.4                 |\n| Km-AP24| -                      | 0.2                 | -                      | 0.3                 |\n| Km-AP25| -                      | 0.4                 | -                      | 0.2                 |\n| Km-AP26| -                      | 0.6                 | -                      | 0.5                 |\n| Km-AP27| -                      | 0.4                 | -                      | 0.1                 |",
+            "sub_type": "bar"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.054,
+                0.767,
+                0.927,
+                0.883
+            ],
+            "angle": 0,
+            "content": "Fig. 3 Synthesis and characterization of CPDiffusion-generated artificial KmAgos. a Left panel: representation of the domain architectures of WT KmAgo (predicted by AlphaFold2). The N domain, Linker1, PAZ domain, Linker2, MID domain, and PIWI domain are colored in red, light gray, yellow, green, gray, and blue, respectively. Right panel: catalytic sites of WT KmAgo. b Schematic diagram of the domain organization of WT KmAgo. c 27 Km-APs exhibited soluble expression, visualized by linking GFP to Km-APs. d Schematic diagram of the DNA-catalytic cycle of KmAgo. e Cleavage activity of WT KmAgo and 27 Km-APs at 37 °C on ssDNA. Proteins are loaded with ssDNA guide and then incubated with ssDNA target in a 2:1:1 molar ratio (protein:guide:target). These activities are defined by the slope of the fluorescence intensity vs time curve \\( ^{44} \\) . Results from two independent experiments were quantified, with the associated standard deviations represented by error bars. f ssDNA cleavage activities of WT KmAgo and 27 Km-APs after incubation at 42 °C for 2 min and 5 min showing thermostability enhancement of the Km-APs in comparison to WT KmAgo. g Summary of the performance of the 27 tested Km-APs, where all of them can be expressed, with 24 exhibiting single-strand DNA cleavage activity, 20 surpassing the WT's cleavage activity, and 10 showing enhanced thermostability."
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.057,
+                0.95,
+                0.142,
+                0.963
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.807,
+                0.949,
+                0.926,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.413,
+                0.041,
+                0.493,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.037,
+                0.059,
+                0.049,
+                0.069
+            ],
+            "angle": 0,
+            "content": "6"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.071,
+                0.071,
+                0.496,
+                0.931
+            ],
+            "angle": 0,
+            "content": "scattering (SAXS) to test the status of Km-APs in solution. We calculated the radius of gyration  \\( (R_{g}) \\)  of proteins in buffer using Guinier analysis and the pair distribution function  \\( (P(r)) \\) . As shown in Supplementary Fig. S50 and Table S14, both analyses demonstrated that the  \\( R_{g} \\)  of Km-APs is the same as Km-WT, indicating that the Km-APs remain as monomer in buffer. The foldability of Km-APs was investigated by comparing the circular dichroism (CD) signal and SAXS to those of Km-WT, with the results in Supplementary Fig. S51 and Table S14 indicating correct folding in the buffer. Subsequently, we examined the ssDNA cleavage activity of these Km-APs. Figure 3d presents the cleavage process of pAgo proteins, where red fluorescence indicates effective cleavage of the target DNA (tDNA). Remarkably, 24 Km-APs demonstrated ssDNA cleavage activity at 37°C (Fig. 3e; Supplementary Figs. S52 and S58), and 20 Km-APs exhibited enhanced DNA cleavage activity compared to Km-WT. The best-performing protein (Km-AP23) demonstrated nearly 9 times the ssDNA cleavage activity of the WT. We conducted additional experiments to further test the cleavage activity of the Km-APs with significantly enhanced functions. In these two experiments, the ratios of protein:guide:target were set as 5:2:2 and 3:2:2. The results shown in Supplementary Fig. S59 indicated that the Km-APs exhibit enhanced cleavage activity under various protein:guide:target ratios. These results further demonstrated that CPDiffusion can generate Km-APs with enhanced functions. To further validate the enhancement in functionality of Km-AP23, we quantified the biofunction of Km-WT, Km-AP23, and Km-AP9 (reduced function) by using the Michaelis-Menten kinetic model. As shown in Supplementary Fig. S60 and Table S15, we found the  \\( K_{M} \\)  value for Km-AP23 is decreased and that for Km-AP9 is increased compared with Km-WT, indicating that the affinity of Km-AP23 for substrates is enhanced, while that of Km-AP9 is reduced. Additionally, the  \\( k_{cat} \\)  value for Km-AP23 is increased and that for Km-AP9 is decreased compared with Km-WT, suggesting that the cleavage efficiency of Km-AP23 is enhanced, while that of Km-AP9 is reduced. These results further demonstrate that Km-AP23 has a higher activity than Km-WT. We also compared Km-AP23 with other well-established WT pAgo proteins (Supplementary Fig. S61) and conducted cleavage assays with different guide DNA (gDNA) and tDNA sequences from various diseases and viruses (Supplementary Fig. S62). Km-AP23 consistently exhibited higher cleavage activity than other mesophilic pAgo proteins across different DNA sequences. To provide more insights into the performance of Km-AP23, we performed electrophoretic mobility shift assay (EMSA) to analyze the binding of Km-AP23 to gDNA. The results, presented in Supplementary Fig. S53, showed that compared with Km-WT, the formation of the protein–gDNA binary complex is increased in the Km-AP23 group at various protein concentrations. This observation demonstrates enhanced gDNA binding by Km-AP23, which can then provide more templates for enhanced binding to tDNA. We also employed the fluorescence polarization assay to study its binding affinity to gDNA and tDNA. The results in Supplementary Fig. S54 showed that the dissociate constant ( \\( K_{d} \\) ) of Km-AP23 is lower than that of WT KmAgo, indicating an increased binding affinity of Km-AP23 to gDNA and tDNA. Furthermore, we tested the nucleic acid preference of Km-AP23 (Supplementary Fig. S63). Km-AP23 displayed enhanced cleavage activity on both DNA and RNA when utilizing ssDNA as a guide. However, it demonstrated either comparable or reduced cleavage activity on DNA and RNA when employing ssRNA as a guide, indicating that Km-AP23 is more likely to use ssDNA as a guide rather than ssRNA \\( ^{32,43} \\) . We calculated the binding free energy of gRNA/tDNA for the entire structure of Km-WT and Km-AP23 using molecular dynamics (MD) simulations (the structures of the protein–gRNA–tDNA complex are predicted by AlphaFold3). As shown in Supplementary Fig. S64, the binding free energy of gRNA/tDNA for Km-AP23 is higher than that for Km-WT, which suggests that Km-AP23 may not form",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.516,
+                0.071,
+                0.943,
+                0.223
+            ],
+            "angle": 0,
+            "content": "a stable protein–gRNA–tDNA structure to perform cleavage. Additionally, we analyzed the distribution of mutation sites in Km-AP23. As shown in Supplementary Fig. S102, the mutations are more frequently located on the protein surface. The thermostability of Km-APs was evaluated by incubating them at 42 °C for 2 min and 5 min, followed by assays for ssDNA cleavage activity, which were then normalized to their respective activities at 37 °C. Fig. 3f shows that 10 of 27 Km-APs exhibited greater thermostability than WT KmAgo. Particularly noteworthy were some Km-APs, such as Km-AP5 and Km-AP14 (Fig. 3f), which showed concurrent enhancements in both activity and thermostability.",
+            "merge_prev": true
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.516,
+                0.222,
+                0.943,
+                0.626
+            ],
+            "angle": 0,
+            "content": "For Pf-APs, we selected 15 Pf-APs for wet experiment validation. Although the structures of KmAgo and PfAgo are considerably conservative (Fig. 4a, b), with a sequence identity of 25.42%, the two proteins diverge at different evolutionary branches (Fig. 5a), and they have distinct active temperatures and nucleic acid preferences \\( ^{32,33,44} \\) . The SDS-PAGE and SAXS experiments demonstrated that all Pf-APs can be purified and remain as monomers in the buffer, respectively (Supplementary Fig. S90 and Table S24). The overall packing of Pf-APs was investigated by comparing the SAXS to that of Pf-WT; and the result in Supplementary Fig. S91 indicated correct folding in the buffer. The ssDNA cleavage assay was performed on these Pf-APs, and remarkably, all 15 Pf-APs demonstrated ssDNA cleavage activity (Fig. 4c; Supplementary Figs. S93 and S94). To comprehensively assess their performance, we used PfAgo's ssDNA cleavage activities at both 45 °C and 95 °C, and KmAgo's ssDNA cleavage activities at 45 °C as references. All Pf-APs exhibited enhanced cleavage activity compared to WT PfAgo at 45 °C. Furthermore, 11 Pf-APs showed enhanced cleavage activity compared to WT KmAgo at 45 °C, and 6 Pf-APs (at 45 °C) were even more active than WT PfAgo at 95 °C (Fig. 4e). A notable observation is that the melting temperature ( \\( \\sim \\) 50 °C) of Pf-APs is lower compared to WT PfAgo ( \\( \\sim \\) 100 °C) (Fig. 4d), and the activity of Pf-APs is enhanced at moderate temperatures. These results can be attributed to the fact that our training dataset primarily consists of pAgo proteins from mesophilic prokaryotes (Supplementary Fig. S101). Thus, we can conclude that Pf-APs generated by CPDiffusion maintain the functional feature from the template WT, while their thermostability, associated with the overall AA packing, is inherited from the training dataset. This example might pave a new route for future applications to engineer a hyperthermophilic protein to work at the mesophilic condition.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.517,
+                0.626,
+                0.942,
+                0.74
+            ],
+            "angle": 0,
+            "content": "Overall, the enhanced biofunctions observed in the tested Km-APs and Pf-APs, especially in terms of DNA cleavage activity, highlight the promising ability of CPDiffusion in function-oriented protein design. The model efficiently and effectively learns, discovers, and explores the implicit 'sequence-structure-function' relationship from a high-quality training dataset comprising a small set of proteins from the same family. This capability leads to the reliable generation of protein sequences with the desired functionality and enhanced performance.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.517,
+                0.752,
+                0.925,
+                0.777
+            ],
+            "angle": 0,
+            "content": "Bioinformatical and computational analysis of CPDiffusion-generated novel sequences"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.516,
+                0.778,
+                0.942,
+                0.93
+            ],
+            "angle": 0,
+            "content": "To understand the functional and evolutionary relationships between the CPDiffusion-generated sequences and the WT pAgo proteins in terms of their function and evolution relationship, we performed a comprehensive analysis of their sequences and structures. First, we performed an evolutionary analysis on the Km-APs and Pf-APs to determine their relationship with other WT pAgo proteins. A phylogenetic tree was constructed through multiple sequence alignment (MSA) of Km-APs, Pf-APs, and proteins in the pAgo database (Fig. 5a and Materials and methods section). The designed Km-APs and Pf-APs, positioned within the long-A clade, belong to the KmAgo lineage and the PfAgo lineage, respectively, and share evolutionary properties with long-A pAgo",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.073,
+                0.949,
+                0.192,
+                0.96
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.858,
+                0.949,
+                0.942,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.504,
+                0.041,
+                0.584,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.95,
+                0.059,
+                0.962,
+                0.07
+            ],
+            "angle": 0,
+            "content": "7"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.092,
+                0.075,
+                0.528,
+                0.205
+            ],
+            "angle": 0,
+            "content": "3D protein structure visualization with colored ribbons and a magnified inset showing labeled residues (no text or symbols on the diagram itself)",
+            "sub_type": "natural_image"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.549,
+                0.078,
+                0.569,
+                0.094
+            ],
+            "angle": 0,
+            "content": "b"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.554,
+                0.119,
+                0.887,
+                0.164
+            ],
+            "angle": 0,
+            "content": "1 109 152 276 362 545 771\nN L1 PAZ L2 MID PIWI",
+            "sub_type": "text_image"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.091,
+                0.234,
+                0.886,
+                0.366
+            ],
+            "angle": 0,
+            "content": "| Genotype | WT Pf/KmAgo | PF-AP (45 °C) |\n|---|---|---|\n| KpnAgg-45 | 1.0/0.2 | |\n| PflAgg-45 | | |\n| PflAgg-95 | 5.8/1.0 | 7.8/1.3 |\n| PF-AP1 | | 1.9/0.3 |\n| PF-AP2 | | 11.2/1.9 |\n| PF-AP3 | | 2.7/0.5 |\n| PF-AP4 | | 10.0/1.7 |\n| PF-AP5 | | 2.5/0.4 |\n| PF-AP6 | | 0.4/0.1 |\n| PF-AP7 | | 0.3/0.0 |\n| PF-AP8 | | 6.2/1.1 |\n| PF-AP9 | | 0.6/0.1 |\n| PF-AP10 | | 3.2/0.6 |\n| PF-AP11 | | 0.3/0.1 |\n| PF-AP12 | | 10.0/1.7 |\n| PF-AP13 | | 3.0/0.5 |\n| PF-AP14 | | 8.1/1.4 |\nThe chart displays the relative DNA cleavage activity for two genotypes: WT Pf/KmAgo and PF-AP (45 °C). The values in the table represent the normalized ratio of cleavage activity for each genotype under both conditions.",
+            "sub_type": "bar"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.091,
+                0.377,
+                0.552,
+                0.516
+            ],
+            "angle": 0,
+            "content": "| Catalyst | Tm (°C) |\n| :--- | :--- |\n| Pt-Ago | 100.0 |\n| Pt-AP1 | 59.3 |\n| Pt-AP2 | 53.7 |\n| Pt-AP3 | 53.1 |\n| Pt-AP4 | 54.0 |\n| Pt-AP5 | 54.5 |\n| Pt-AP6 | 52.7 |\n| Pt-AP7 | 53.6 |\n| Pt-AP8 | 53.1 |\n| Pt-AP9 | 53.4 |\n| Pf-AP10 | 57.8 |\n| Pf-AP11 | 54.5 |\n| Pf-AP12 | 52.7 |\n| Pf-AP13 | 53.2 |\n| Pf-AP14 | 53.2 |\n| Pf-AP15 | 54.3 |",
+            "sub_type": "bar"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.581,
+                0.379,
+                0.597,
+                0.392
+            ],
+            "angle": 0,
+            "content": "e"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.558,
+                0.384,
+                0.891,
+                0.509
+            ],
+            "angle": 0,
+            "content": "| Category | Percentage (%) |\n|---|---|\n| Expression | 15/15 |\n| Cleavage Activity | 15/15 |\n| Enhanced Cleavage Activity (over PfAgo - 45°C) | 15/15 |\n| Enhanced Cleavage Activity (over KmAgo - 45°C) | 11/15 |\n| Enhanced Cleavage Activity (over PfAgo - 95°C) | 6/15 |",
+            "sub_type": "bar"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.054,
+                0.521,
+                0.928,
+                0.626
+            ],
+            "angle": 0,
+            "content": "Fig. 4 Synthesis and characterization of CPDiffusion-generated artificial PfAgos. a Left panel: representation of the domain architectures of WT PfAgo (predicted by AlphaFold2). The N domain, Linker1, PAZ domain, Linker2, MID domain, and PIWI domain are colored in red, light gray, yellow, green, gray, and blue, respectively. Right panel: catalytic sites of WT PfAgo. b Schematic diagram of the domain organization of WT PfAgo. c Cleavage activities of 15 Pf-APs at 45 °C. Proteins are loaded with ssDNA guide and then incubated with ssDNA target in a 2:1:1 molar ratio (protein:guide:target). The activities are defined by the slope of the fluorescence intensity vs time curve \\( ^{44,52} \\) . Results from two independent experiments were quantified, with the associated standard deviations represented by error bars. d Melting temperature (Tm) of WT PfAgo and Pf-APs. Tm of Pf-APs is determined by DSF spectra, and Tm of WT PfAgo is retrieved from \\( ^{44} \\) . e Out of the 15 tested Pf-APs, all of them can be expressed, exhibiting ssDNA cleavage activity, and surpassing the WT PfAgo's cleavage activity at 45 °C. Additionally, 6 Pf-APs surpass the WT PfAgo's cleavage activity at 95 °C, and 11 Pf-APs exceed the WT KmAgo's cleavage activity at 45 °C."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.647,
+                0.48,
+                0.926
+            ],
+            "angle": 0,
+            "content": "proteins. We then delve into the conservative patterns captured by CPDiffusion-generated sequences at the 33 align-based conservative AA sites. For both KmAgo (Fig. 5b) and PfAgo (Supplementary Fig. S96), the generated sequences closely mirror the distribution of conserved AAs in the dataset. Additionally, the catalytic motifs DEDD (for KmAgo, in Fig. 5c and Supplementary Fig. S97) and DEDH (for PfAgo, in Supplementary Fig. S98) are preserved perfectly in the generated sequences, the correct generation of which is pivotal for the catalytic functions of pAgo proteins \\( ^{45} \\) . We attribute the success of automatically capturing these crucial residues to the abundance of the high-quality pAgo dataset used to train the model. As supporting evidence, the generated sequences failed to retain both the DEDX motif and the conservative sites necessary for recovering desired groups of AAs when the model was trained without pAgo proteins (bottom panels in Fig. 5b, c). Furthermore, the surface electrostatic properties of Km-APs and Pf-APs exhibit resemblances to those of the WT KmAgo and PfAgo, respectively, including the negatively charged core for metal ion binding at the cleavage site and the positively charged surface responsible for target nucleic acid binding (Fig. 5d; Supplementary Figs. S43 and S85). These findings affirm CPDiffusion's ability to assimilate intrinsic",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.647,
+                0.925,
+                0.673
+            ],
+            "angle": 0,
+            "content": "sequential and structural characteristics, thereby ensuring the functional efficacy of the resultant proteins.",
+            "merge_prev": true
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.673,
+                0.927,
+                0.926
+            ],
+            "angle": 0,
+            "content": "The observation of discernible variations in protein enzymatic activity, despite the overall similarity in APs' structure to the WT's, suggests the presence of distinct inter-residue interactions within the APs. To explore this, we selected six Km-APs (Km-AP8, Km-AP9, and Km-AP19 with reduced cleavage activity; Km-AP22, Km-AP23, and Km-AP27 with enhanced cleavage activity) and analyzed the impact of interactions in catalytic sites on the alteration in cleavage activity. The catalytic tetrad (D527, E562, D596, and D713) of the KmAgo protein forms a specific conformation to cleave the tDNA \\( ^{38,45} \\) . In the case of Km-AP8, the E562 in the loop region of KmAgo forms a small alpha-helix (highlighted in red in Supplementary Fig. S65), and this structural change might hinder E562 from inserting into the catalytic pocket due to increased steric hindrance. Regarding Km-AP9 and Km-AP19, there are missing beta-sheets near D527 (highlighted in orange and green in Supplementary Fig. S65), leading to a reduction in electrostatic interactions (Supplementary Table S18) and potentially destabilizing the structure of the catalytic pocket. Conversely, in the case of Km-AP22, Km-AP23, and Km-AP27, which exhibit higher activity than Km-WT, certain AAs within the",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.057,
+                0.949,
+                0.142,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.807,
+                0.949,
+                0.926,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.413,
+                0.041,
+                0.493,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.037,
+                0.059,
+                0.049,
+                0.07
+            ],
+            "angle": 0,
+            "content": "8"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.166,
+                0.075,
+                0.852,
+                0.479
+            ],
+            "angle": 0,
+            "content": "```mermaid\ngraph TD\n    A[\"short\"] --> B[\"WT PfAgo\"]\n    A --> C[\"Pf-AP1 ~ Pf-AP15\"]\n    A --> D[\"Km-AP1 ~ Km-AP27\"]\n    A --> E[\"WT KmAgo\"]\n    F[\"long-B\"] --> G[\"short\"]\n    F --> H[\"long-A\"]\n    F --> I[\"short\"]\n    style A fill:#d4edda,stroke:#333\n    style F fill:#e6f7ff,stroke:#333\n    style G fill:#fff,stroke:#333\n    style H fill:#fff,stroke:#333\n    style I fill:#fff,stroke:#333\n    style_J[\"short\"] fill:#d4edda,stroke:#333\n    style_K[\"long-B\"] fill:#d4edda,stroke:#333\n    style_L[\"short\"] fill:#d4edda,stroke:#333\n    style_M[\"long-A\"] fill:#d4edda,stroke:#333\n    style_N[\"short\"] fill:#d4edda,stroke:#333\n    style_O[\"long-B\"] fill:#d4edda,stroke:#333\n    style_P[\"short\"] fill:#d4edda,stroke:#333\n    style_Q[\"long-A\"] fill:#d4edda,stroke:#333\n    style_R[\"short\"] fill:#d4edda,stroke:#333\n    style_S[\"long-B\"] fill:#d4edda,stroke:#333\n    style_T[\"short\"] fill:#d4edda,stroke:#333\n    style_U[\"long-A\"] fill:#d4edda,stroke:#333\n    style_V[\"short\"] fill:#d4edda,stroke:#333\n    style_W[\"long-B\"] fill:#d4edda,stroke:#333\n    style_X[\"short\"] fill:#d4edda,stroke:#333\n    style_Y[\"long-A\"] fill:#d4edda,stroke:#333\n    style_Z[\"short\"] fill:#d4edda,stroke:#333\n    style_AA[\"long-B\"] fill:#d4edda,stroke:#333\n    style_AB[\"short\"] fill:#d4edda,stroke:#333\n    style_AC[\"long-A\"] fill:#d4edda,stroke:#333\n    style_AD[\"short\"] fill:#d4edda,stroke:#333\n    style_AE[\"long-B\"] fill:#d4edda,stroke:#333\n    style_AF[\"short\"] fill:#d4edda,stroke:#333\n    style_AG[\"long-A\"] fill:#d4edda,stroke:#333\n    style_AH[\"short\"] fill:#d4edda,stroke:#333\n    style_AI[\"long-B\"] fill:#d4edda,stroke:#333\n    style_AJ[\"short\"] fill:#d4edda,stroke:#333\n    style_AK[\"long-A\"] fill:#d4edda,stroke:#333\n    style_AL[\"short\"] fill:#d4edda,stroke:#333\n    style_AM[\"long-B\"] fill:#d4edda,stroke:#333\n    style_AN[\"short\"] fill:#d4edda,stroke:#333\n    style_AO[\"long-A\"] fill:#d4edda,stroke:#333\n```",
+            "sub_type": "flowchart"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.164,
+                0.481,
+                0.573,
+                0.714
+            ],
+            "angle": 0,
+            "content": "| Mutation | Model | N | bits |\n| --- | --- | --- | --- |\n| WT pAgo | L2 | 315 | 3 |\n| WT pAgo | L2 | 317 | 3 |\n| WT pAgo | L2 | 319 | 3 |\n| WT pAgo | L2 | 330 | 3 |\n| WT pAgo | L2 | 334 | 3 |\n| WT pAgo | L2 | 438 | 3 |\n| WT pAgo | L2 | 450 | 3 |\n| WT pAgo | L2 | 504 | 3 |\n| WT pAgo | L2 | 506 | 3 |\n| WT pAgo | L2 | 511 | 3 |\n| WT pAgo | L2 | 512 | 3 |\n| WT pAgo | L2 | 514 | 3 |\n| WT pAgo | L2 | 525 | 3 |\n| WT pAgo | L2 | 526 | 3 |\n| WT pAgo | L2 | 543 | 3 |\n| WT pAgo | L2 | 547 | 3 |\n| WT pAgo | L2 | 594 | 3 |\n| WT pAgo | L2 | 602 | 3 |\n| WT pAgo | L2 | 620 | 3 |\n| WT pAgo | L2 | 622 | 3 |\n| WT pAgo | L2 | 645 | 3 |\n| WT pAgo | L2 | 656 | 3 |\n| WT pAgo | L2 | 660 | 3 |\n| WT pAgo | L2 | 668 | 3 |\n| WT pAgo | L2 | 670 | 3 |\n| WT pAgo | L2 | 671 | 3 |\n| WT pAgo | L2 | 673 | 3 |\n| WT pAgo | L2 | 692 | 3 |\n| WT pAgo | L2 | 693 | 3 |\n| WT pAgo | L2 | 706 | 3 |\n| WT pAgo | L2 | 708 | 3 |\n| WT pAgo | L2 | 712 | 3 |\n| WT pAgo | L2 | 736 | 3 |\n| 27 Km-APs (model trained with 694 WT pAgo) - L2: PLFLGLGKQYKPWLGLGFEGHEVYGCLGPPLLLTPTAF; MID: PLFLGLGKQYKPWLGLGFEGHEVYGCLGPPLLLTPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILLSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILLSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILLSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILLSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILNAPILSPTAF; MID: PLFLGLGKQYKPWLGLGFGEHGDLVGLNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GLNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GrNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNLAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GrNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; MID: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF;Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF;Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF;Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF;Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF;Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF;Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Mid: PLFLGLGKQYKPWL GLFGEHGDLV GlNAPILSPTAF; Medium ID (L2): PVFyKKQyKPWLGLGFGEHGDLV GLVLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPRLPMLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRMLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRPLRMLRPLRPLRPLRPLRPLRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLRRRLARRLRRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRTTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRTRNR R F R F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F F<fcel>WT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo\nWT pAgo",
+            "sub_type": "bar"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.608,
+                0.486,
+                0.845,
+                0.651
+            ],
+            "angle": 0,
+            "content": "",
+            "sub_type": "other"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.164,
+                0.728,
+                0.514,
+                0.834
+            ],
+            "angle": 0,
+            "content": "d\nNucleic Acids Binding Sites\nWT KmAgo\nMetal Ions Binding Sites\nKm-AP23",
+            "sub_type": "text_image"
+        },
+        {
+            "type": "chart",
+            "bbox": [
+                0.609,
+                0.663,
+                0.85,
+                0.836
+            ],
+            "angle": 0,
+            "content": "| Category             | Count |\n| -------------------- | ----- |\n| Km-AP                | 27    |\n| Generated KmAgo      | 100   |\n| WT pAgo protein      | 694   |\n| WT KmAgo            | 1     |",
+            "sub_type": "scatter"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.071,
+                0.851,
+                0.496,
+                0.929
+            ],
+            "angle": 0,
+            "content": "turn fold into beta-sheets (highlighted in green in Supplementary Fig. S66). This observation suggests the presence of more hydrogen bonds and salt bridges compared to the WT (Supplementary Table S18). Together, the increased interactions around the catalytic sites could enhance the structural stability of the catalytic pockets."
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.517,
+                0.851,
+                0.942,
+                0.929
+            ],
+            "angle": 0,
+            "content": "We further calculated the binding free energy of gDNA/tDNA in the catalytic pockets of Km-WT, Km-AP23 (enhanced function) and Km-AP9 (reduced function) using MD simulation (the structures of the protein–gDNA–tDNA complexes are generated using AlphaFold3). As shown in Supplementary Fig. S67, the binding free energy of gDNA/tDNA in the catalytic pocket of Km-"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.073,
+                0.949,
+                0.192,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.858,
+                0.949,
+                0.942,
+                0.963
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.504,
+                0.041,
+                0.584,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.95,
+                0.059,
+                0.961,
+                0.07
+            ],
+            "angle": 0,
+            "content": "9"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.071,
+                0.927,
+                0.209
+            ],
+            "angle": 0,
+            "content": "Fig. 5 Evolutionary analysis on CPDiffusion-generated pAgo proteins. a Phylogenetic tree of natural pAgo protein sequences and generated Km-APs and Pf-APs. b Conservative patterns of WT pAgo (upper panel), Km-APs (middle panel), and KmAgo sequences generated by CPDiffusion trained without the pAgo dataset (lower panel). The conservative positions are presented based on the alignment of the pAgo dataset. c AA composition at the catalytic motif (DEDD) of Km-APs (upper panel) and KmAgo sequences generated by CPDiffusion trained without the pAgo dataset (lower panel, details in Supplementary Fig. S100). Each pie chart denotes the AA composition of the generated protein sequences at the site specified below the pie chart, and the top AA types with >5% occurrence are listed above the pie chart. Training with the pAgo dataset significantly improves the model performance in preserving the conservative patterns for KmAgo. d Electrostatic surface of MID domain and PIWI domain in Km-WT and Km-AP23. Color ranges from red for negative potential through white to blue for positive potential. The arrows indicate the nucleic acid-binding sites and metal ion-binding sites. e Computational analysis of WT pAgo and generated KmAgos with t-distributed stochastic neighbor embedding (t-SNE). Each point represents a protein sequence embedding in a two-dimensional space for visualization purposes. The Km-APs generated by CPDiffusion tend to move from Km-WT toward the entire landscape of WT pAgo proteins.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.247,
+                0.48,
+                0.336
+            ],
+            "angle": 0,
+            "content": "AP23 is lower than that in Km-WT, while in Km-AP9 it is higher. This suggests that the binding affinity of gDNA/tDNA in the catalytic pocket of Km-AP23 is higher, whereas that in Km-AP9 is lower compared to Km-WT. This stable binding state might facilitate tDNA cleavage, because the conformation of the catalytic pocket is crucial for the catalytic motif to cleave the tDNA \\( ^{38,45} \\) .",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.36,
+                0.145,
+                0.372
+            ],
+            "angle": 0,
+            "content": "DISCUSSION"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.373,
+                0.479,
+                0.612
+            ],
+            "angle": 0,
+            "content": "This study introduces CPDiffusion, a novel pipeline for generating functional sequences tailored to a given protein backbone. We showcased the remarkable potential of this generative pipeline through its application to generate mesophilic endonucleases based on WT KmAgo and PfAgo with enhanced functionality. The generated novel sequences of KmAgo and PfAgo are <70% similar to their WT template sequences. For both groups of designed pAgo proteins, more than 90% novel sequences acquired DNA cleavage activity with over 70% exhibited activity enhancement over their WT baselines. Notably, the best-performing novel KmAgo achieves nine times better activity than WT KmAgo. The best novel PfAgo shifts the melting temperature of WT PfAgo from approximately 100 °C to 50 °C, and its ssDNA cleavage activity at 45 °C is two times that of WT PfAgo at 95 °C, which is 11 times that of WT KmAgo at moderate temperatures. These remarkable results demonstrate CPDiffusion's strong potential in automatically learning from WT functional proteins and designing valid protein sequences with highly complex biofunctions toward enhanced functions.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.054,
+                0.612,
+                0.481,
+                0.929
+            ],
+            "angle": 0,
+            "content": "Additionally, APs with enhanced functions could be potentially applied in in vivo biotechnology \\( ^{25} \\) , particularly for cellular-level nucleic acid labeling. Their high substrate affinity, stability within protein–substrate complexes, and precise targeting offer substantial advantages over conventional nucleic acid-binding methods like DNA-painting and fluorescence in situ hybridization (FISH) \\( ^{27,46} \\) . For instance, APs could assist gDNA in binding to nucleic acids within mammalian cells (such as HEK293T cells, HeLa cells, and fly embryos). The gDNA carries overhang initiator sequences to initiate hybridization chain reactions, whereby multiple fluorophore-tagged secondary probes are recruited and assembled into a chain to amplify the signal. Compared to traditional FISH, pAgo-based FISH could stain nucleic acids within cells effectively and accurately at moderate temperatures without formamide treatment, which is known to be toxic and a potential teratogen. Additionally, the high cleavage activity of APs could be leveraged for the specific cutting of labeled nucleic acids in cells, preparing the way for multiple rounds of nucleic acid labeling. Furthermore, the joint action of pAgo with enhanced function and nuclease-deficient RecBC helicase holds the potential to cleave double-stranded DNA \\( ^{29} \\) , potentially leading to gene therapy approaches that precisely target genes responsible for diseases. Thus, the applications of APs could open up novel opportunities for developing therapies, in vivo imaging, cancer immunotherapy, and gene editing.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.5,
+                0.247,
+                0.927,
+                0.929
+            ],
+            "angle": 0,
+            "content": "There has been considerable progress in designing new functional proteins using deep learning methods with experimental validations. ProteinGAN \\( ^{6} \\)  learns the evolutionary relationships of protein sequences directly from the sophisticated multidimensional space of AA sequences. Out of 55 artificial sequences generated by ProteinGAN that contain 321 AAs and one functional domain, 24% of the new proteins are soluble and display malate dehydrogenase catalytic activity. Pre-trained ProGen \\( ^{8} \\) , a large language model trained on 280 million protein sequences and billions of network parameters, allows for conditional protein design. Through fine-tuning the model on a particular protein family, it generates lysozyme sequences ( \\( \\sim \\) 120 AAs) with low sequence identities, and thousands of protein samples exhibit activity. Lately, Watson et al. \\( ^{9} \\)  introduced RFdiffusion, a function-oriented protein design method based on structures. This method demonstrates outstanding performance in protein monomer design, protein binder design, symmetric oligomer design, enzyme active site scaffolding, and symmetric motif scaffolding. In comparison, CPDiffusion establishes a discrete denoising diffusion model for protein sequence generation characterized by protein-specific conditions, such as template secondary and tertiary structure, and extremely conserved AAs. Taking advantage of these specifications on the studied protein, valid sequences could be generated automatically by CPDiffusion with 4 million parameters trained on  \\( \\sim \\) 20,000 family-diverse and 700 family-specific WT proteins. The model comprehends proteins' intrinsic sequence-structure-function construction rules to guide sequence generation even for excessively long protein sequences ( \\( \\sim \\) 800 AAs) and those with highly complex functionality (six functional domains). CPDiffusion effectively learns the conservative patterns and other construction rules from the trained pAgo protein family. Remarkably, the pAgo sequences generated by CPDiffusion disperse from the template WT protein towards the landscape of the pAgo proteins family, encompassing diverse AA combinations and enzymatic mechanisms. Despite significant sequence differences, the proteins generated by CPDiffusion show high similarity to natural proteins in the high-dimensional space. In other words, our method acquires knowledge of protein sequences, structures, and functionality in nature, facilitating exploration in latent space to unveil novel protein sequences with desired properties, such as thermostability, affinity ( \\( K_{M} \\) ) and catalytic efficiency ( \\( k_{cat} \\) ) to substrate, and overall activity ( \\( k_{cat}/K_{M} \\) ). In contrast to rational design or directed evolution, our deep learning-based protein generation strategy fosters a more extensive realm for exploring protein sequences, all while preserving functional integrity. Moreover, since our method exhibits a high success rate (>90%) in generating diverse protein sequences (altering up to 400 AAs in a single step) with enzymatic activity, it offers a new avenue for protein engineering and the potential expansion of the sequence library and protein fitness landscape, providing researchers with a broader range of options to explore for desired protein functions within the family.",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.057,
+                0.949,
+                0.142,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.807,
+                0.949,
+                0.926,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.413,
+                0.041,
+                0.493,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.037,
+                0.059,
+                0.057,
+                0.07
+            ],
+            "angle": 0,
+            "content": "10"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.071,
+                0.071,
+                0.496,
+                0.49
+            ],
+            "angle": 0,
+            "content": "CPDiffusion is dedicated to generating novel AA sequences that exhibit low sequence homology with WT proteins, while demonstrating significantly improved enzymatic activity that better aligns with certain application requirements. While WT proteins, after hundreds of millions of years of natural evolution in distinct physiological conditions, may exhibit similar enzymatic functions with largely different sequences, the likelihood of failure is high when attempting to manually simulate this evolutionary process. CPDiffusion learns from a small set of training datasets, enabling the alteration of hundreds of AAs in a single step to design novel multi-domain sequences. Remarkably, CPDiffusion achieves a success rate of over 90% and successfully discovers highly active sequences that have not been reported in the literature. The underlying generation strategy also plays a pivotal role in expanding the available reservoir of potential protein candidates, thereby establishing a paradigm shift in the exploration of existing proteins. Additionally, our end-to-end generation method facilitates protein engineering endeavors. When engineering a protein toward desired functionalities, our method does not require time-consuming iterative selections like directed evolution methods, which start from single-site mutations and gradually combine multiple mutations through lengthy iterative processes. Meanwhile, the progressive denoising steps integrated within our CPDiffusion can be perceived as guided pathways leading from arbitrary initial sequences toward their optimized states in a latent space. Our model streamlines the generation and evolution process by enabling the direct creation of proteins that manifest commendable biological performance in a single step. This approach, in turn, presents a myriad of innovative starting points that propel directed evolution toward the swift discovery of novel sequences possessing superior properties. The efficiency and efficacy exhibited by CPDiffusion suggest promising prospects for expediting the protein design and discovery.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.072,
+                0.515,
+                0.264,
+                0.527
+            ],
+            "angle": 0,
+            "content": "MATERIALS AND METHODS"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.072,
+                0.528,
+                0.347,
+                0.54
+            ],
+            "angle": 0,
+            "content": "Conditional protein denoising diffusion"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.071,
+                0.54,
+                0.497,
+                0.871
+            ],
+            "angle": 0,
+            "content": "DDPMs \\( ^{11} \\) approximate a distribution by parameterizing the reversal of a discrete-time forward diffusion process. In the context of protein sequence generation, the forward diffusion operates on the distribution of AA types \\( X_{0}^{aa} \\) that involves the iterative noise addition for T steps until reaching \\( q(X_{T}^{\\mathrm{aa}}) \\), a distribution indistinguishable from a reference independent transition distribution. The forward diffusion ( \\( X_{0}^{aa} \\rightarrow X_{T}^{aa} \\) ) samples \\( X_{t}^{aa} \\) at every step t ( \\( t = 1, \\ldots, T \\) ) using the forward diffusion kernel defined as \\( q(X_{t}^{\\mathrm{aa}}|X_{t-1}^{\\mathrm{aa}}) = X_{t-1}^{\\mathrm{aa}}|IQ_{t} \\) until \\( X_{T}^{\\mathrm{aa}} \\sim q(X_{T}^{\\mathrm{aa}}) \\), where \\( Q_{t} \\) denotes the transition probabilities at t. The reverse diffusion ( \\( X_{T}^{aa} \\rightarrow X_{0}^{aa} \\) ) samples \\( X_{T}^{aa} \\sim p_{\\theta}(X_{T}^{aa}) \\approx q(X_{T}^{aa}) \\) to convert from the prior into samples of the learned data distribution, i.e., \\( X_{0}^{aa} \\sim p_{\\theta}(X_{0}^{aa}) \\). During the progressive training process, the generative probability distribution \\( p_{\\theta}(X_{t-1}^{\\mathrm{aa}}|X_{t}^{\\mathrm{aa}}) \\) is parameterized by a neural network \\( f(\\theta) \\) that embeds additional characterization of protein instances, such as their topology and physicochemical features. We represent proteins as graphs with nodes corresponding to AAs and implement equivariant graph neural networks (e.g., EGNN \\( ^{47} \\)) that perform rotation and translation equivariance on aggregating node attributes based on relative spatial relationships of corresponding neighboring AAs. Additional conditions are also possible to be inserted to guide the denoising process, such as the secondary structure and transition matrix. Notably, we defined a conserved AA as the known region and conditioned the reverse diffusion process of an unconditional DDPM for sequence inpainting \\( ^{14} \\). We fixed D713 for the WT KmAgo \\( ^{32,43} \\), which is the position of the catalytic site that depends on the particular Ago of interest. The weights in the neural network \\( f(\\theta) \\) are optimized by minimizing the cross-entropy \\( \\mathcal{L}_{CE} \\) between \\( \\hat{p}_{\\theta}(X^{\\mathrm{aa}}) \\), the network prediction that approximates \\( p_{\\theta}(X^{\\mathrm{aa}}) \\), and the observed AA types. Further details regarding the diffusion model can be found in Supplementary information.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.071,
+                0.888,
+                0.328,
+                0.901
+            ],
+            "angle": 0,
+            "content": "Structure prediction and comparison"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.071,
+                0.901,
+                0.495,
+                0.925
+            ],
+            "angle": 0,
+            "content": "To predict the structure for the artificial Ago sequences generated by conditional protein denoising diffusion, we used AlphaFold2 in single-",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.517,
+                0.072,
+                0.943,
+                0.153
+            ],
+            "angle": 0,
+            "content": "sequence mode with MSA and with PDB templates. The highest-ranked predicted structure among the five models was used. The RMSD values between WT and artificial Ago proteins in our study were calculated using PyMOL (The PyMOL Molecular Graphics System, Version 2.0, Schrödinger, LLC.). Hydrogen bonds are defined as polar contacts in proteins; salt bridges are characterized by identifying oxygen atoms in AAs and nitrogen atoms in basic AA pairs that are within a distance of 4 Å.",
+            "merge_prev": true
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.518,
+                0.169,
+                0.682,
+                0.18
+            ],
+            "angle": 0,
+            "content": "pAgo protein database"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.516,
+                0.181,
+                0.943,
+                0.342
+            ],
+            "angle": 0,
+            "content": "We constructed a dataset containing 694 pAgo proteins, selected from a comprehensive Ago dataset \\( ^{37} \\) . This curated set represents a broad diversity of pAgo types, including short, long-A, and long-B pAgo proteins. We performed all five models that AlphaFold2 \\( ^{39} \\)  provides to predict the structures of WT pAgo sequences. Since the results derived from five different models are generally consistent, we used the results of all proteins via Model 1 for further analysis. In Supplementary Figs. S100 and S101, we delved into the diversity of the pAgo database to alleviate concerns regarding data bias and highlighted its crucial role in enhancing the performance of CPDiffusion. Generally, pAgo proteins in the dataset exhibit structural conservation alongside sequence diversity. Furthermore, the majority of WT proteins are mesophilic pAgos, with a few long-A pAgo proteins belonging to the thermophilic category.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.518,
+                0.357,
+                0.743,
+                0.369
+            ],
+            "angle": 0,
+            "content": "Sequence and structure analysis"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.517,
+                0.369,
+                0.942,
+                0.404
+            ],
+            "angle": 0,
+            "content": "The model-generated Ago proteins and 694 Ago proteins from the database were subjected to MSA using the MUSCLE v5 software with the super5 algorithm \\( ^{48} \\) . Conservation scores for each residue were computed by",
+            "merge_prev": false
+        },
+        {
+            "type": "equation",
+            "bbox": [
+                0.52,
+                0.41,
+                0.72,
+                0.445
+            ],
+            "angle": 0,
+            "content": "\\[\nR _ {\\text { seq }} = \\log_ {2} N - \\left(- \\sum_ {n = 1} ^ {N} p _ {n} \\log_ {2} p _ {n}\\right),\n\\]"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.517,
+                0.451,
+                0.945,
+                0.612
+            ],
+            "angle": 0,
+            "content": "where  \\( p_{n} \\)  is the observed frequency of AA n, and N = 20 for all 20 kinds of AAs. Conservation score equals  \\( R_{seq} \\)  multiplied by the fraction of non-gapped positions in the column to apply the gap penalty. Residues in the Ago database scoring above 2.5 were selected. Residues in the design scoring below 0.2 were excluded to mitigate alignment discrepancies (Supplementary Fig. S99). The conserved residues were visualized using WebLogo \\( ^{49} \\) . The phylogenetic tree was computed via IQ-TREE v1.6 with 1500 ultrafast bootstraps and BLOSUM62 was used as a substitution model \\( ^{50} \\) . FigTree v1.4.4 was used to visualize the phylogenetic tree (http://tree.bio.ed.ac.uk/software/figtree/). The electrostatic surface, or the Coulombic electrostatic potential of the protein was subsequently assessed using the 'coulombic' command in Chimera visualization tool, which provided a graphical display of the distribution of electrostatic potential on the surface of the protein.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.518,
+                0.627,
+                0.857,
+                0.639
+            ],
+            "angle": 0,
+            "content": "Protein expression and purification in BL21(DE3)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.516,
+                0.639,
+                0.945,
+                0.925
+            ],
+            "angle": 0,
+            "content": "A codon-optimized version of KmAgo, Km-APs, PfAgo, Pf-APs, BI Ago, PbAgo, CbAgo, and SeAgo genes were synthesized by Sangon Biotech (Shanghai, China). They were cloned into the pET15(b) plasmid (the construction of Ago protein is shown in Supplementary Figs. S48 and S49) to construct pEX-Ago with an N-terminal His-tag. The expression plasmids were transformed into Escherichia coli BL21(DE3) cells. A 30 mL seed culture was grown at 37 °C in LB medium with 50 μg/mL kanamycin and was subsequently transferred to 500 mL of LB in a shaker flask containing 50 μg/mL kanamycin. The cultures were incubated at 37 °C until the OD600 reached 0.6–0.8, and protein expression was then induced by the addition of isopropyl-D-thiogalactopyranoside (IPTG) to a final concentration of 0.5 mM, followed by incubation for 16–20 h at 18 °C. Cells were harvested by centrifugation for 30 min at 4000 rpm, and the cell pellets were collected for later purification. The cell pellets were resuspended in lysis buffer (25 mM Tris-HCl, 500 mM NaCl, 10 mM imidazole, pH 7.4) and then disrupted using a High-Pressure Homogenizer at 700–800 bar for 5 min (Gefran, Italy). The lysates were centrifuged for 30 min at 12,000 rpm at 4 °C, after which the supernatants were subjected to Ni-NTA affinity purification with elution buffer (25 mM Tris-HCl, 500 mM NaCl, 250 mM imidazole, pH 7.4). Further gel filtration purification using a Superdex 200 (GE Tech, USA) was carried out with an elution buffer. The fractions resulting from gel filtration were analyzed by SDS-PAGE. The fractions fractions containing the protein were flash frozen at −80 °C in buffer (15 mM Tris-HCl, pH 7.4, 200 mM NaCl, 10% glycerol).",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.073,
+                0.949,
+                0.192,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.858,
+                0.949,
+                0.942,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.504,
+                0.041,
+                0.584,
+                0.053
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.942,
+                0.059,
+                0.962,
+                0.07
+            ],
+            "angle": 0,
+            "content": "11"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.057,
+                0.072,
+                0.245,
+                0.084
+            ],
+            "angle": 0,
+            "content": "ssDNA/RNA cleavage assay"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.085,
+                0.48,
+                0.301
+            ],
+            "angle": 0,
+            "content": "For standard activity assays of WT and APs, cleavage experiments were performed in a 2:1:1, 5:2:2, or 3:2:2 molar ratio (protein:guide:target). For studying the effect of temperature on the activity of proteins, they were incubated at 42 °C for 2 min and 5 min before conducting the ssDNA cleavage assay. First, 5 μM protein was mixed with a synthetic 1 μM gDNA guide in the reaction buffer (15 mM Tris-HCl (pH 7.4), 200 mM NaCl, and 5 mM MnCl₂). The solution was then pre-incubated at 37 °C for 20 min. After pre-incubation, 1 μM tDNA, which was labeled with the fluorescent group 6-FAM at the 5'-end and the quencher BHQ1 at the 3'-end, was added to the mixture. The fluorescence signals were traced by the quantitative real-time PCR QuantStudio 5 (Thermo Fisher Scientific, USA) with \\( \\lambda_{ex} = 495 \\) nm and \\( \\lambda_{em} = 520 \\) nm. The results were analyzed by QuantStudioTM Design & Analysis Software v1.5.1. The guide and target nucleic acids used for cleavage are listed in Supplementary Tables S16 and S17. Two independent experiments were conducted to determine the cleavage activity of Ago proteins. The original data were shown in Supplementary Figs. S55–S59 and S92. For the kinetic measurements, the parameters \\( k_{cat} \\) and \\( K_M \\) were determined by fitting the Michaelis-Menten equation to the velocity of each reaction as a function of the concentration of ssDNA target.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.315,
+                0.174,
+                0.327
+            ],
+            "angle": 0,
+            "content": "CD spectroscopy"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.327,
+                0.48,
+                0.409
+            ],
+            "angle": 0,
+            "content": "The CD measurements on the secondary structure of Km-WT and Km-APs were performed in the Jasco J-1500 spectropolarimeter with a 1 mm pathlength cell. The concentrations of proteins were 0.1 mg/mL in 1× PBS buffer (pH = 7.4). For CD spectra, PBS buffer was used as the solvent instead of Tris-HCl buffer because the Tris-HCl buffer has a strong CD background, which would significantly affect the analysis of the CD signal of proteins \\( ^{44} \\) . The original data are shown in Supplementary Fig. S51.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.423,
+                0.276,
+                0.435
+            ],
+            "angle": 0,
+            "content": "Fluorescence polarization assay"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.435,
+                0.48,
+                0.594
+            ],
+            "angle": 0,
+            "content": "To determine the apparent  \\( K_{d} \\)  for proteins binding to either gDNA or tDNA, a fluorescence polarization assay was conducted using a multifunctional enzyme-linked immunosorbent assay plate reader (Spark, Tecan). The solution was prepared by combining 5 nM of 3' 6-FAM-labeled gDNA or tDNA with proteins across a concentration range of 0 to 1500 nM in a reaction buffer (15 mM Tris-HCl, pH 7.4, 200 mM NaCl, and 5 mM  \\( MnCl_{2} \\) ). This mixture was incubated at 37 °C for 1 h and subsequently transferred to a light-protected 96-well ELISA plate. The degree of polarization was measured using the Spark Tecan plate reader, employing an excitation wavelength of 485 nm and an emission wavelength of 525 nm. All experiments were independently conducted three times. The binding percentages were analyzed using Microsoft Excel and Prism 8 (GraphPad) software. The data were fitted with the Hill equation, incorporating a Hill coefficient of 2 to 2.5. The original data are shown in Supplementary Fig. S54.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.609,
+                0.353,
+                0.621
+            ],
+            "angle": 0,
+            "content": "Cell-free protein expression and extraction"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.621,
+                0.48,
+                0.668
+            ],
+            "angle": 0,
+            "content": "The expression of Km-WT and Km-APs was accomplished utilizing the Tierra Bioscience cell-free expression platform. The preparation of cell-free extracts for protein expression was conducted in adherence to the methodology established by Sun et al. \\( ^{51} \\) .",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.683,
+                0.283,
+                0.695
+            ],
+            "angle": 0,
+            "content": "Differential scanning fluorimetry"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.695,
+                0.48,
+                0.81
+            ],
+            "angle": 0,
+            "content": "Each protein sample (PfAgo and Pf-APs) containing 1  \\( \\mu \\) M of protein in a buffer containing 15 mM Tris-HCl (pH = 7.4) and 200 mM NaCl was prepared in triplicate and added to PCR tubes. SYPRO Orange dye available as 5000× stock (Sigma-Aldrich) was added just before the measurement of proteins in an appropriate amount to achieve a final concentration of the dye of 5×. The thermal denaturation of proteins was monitored by exciting the SYPRO Orange dye at 470 nm and monitoring its fluorescence emission at 570 nm using Q-PCR (Analytikjena, Germany). The baseline correction is used by the Opticon Monitor software available on the PCR instrument. The original data are shown in Supplementary Fig. S95.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.825,
+                0.096,
+                0.836
+            ],
+            "angle": 0,
+            "content": "SAXS"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.837,
+                0.48,
+                0.93
+            ],
+            "angle": 0,
+            "content": "SAXS measurement was employed to analyze the status of proteins in the buffer. Synchrotron SAXS measurements were conducted at BL19U2 beamline in Shanghai Synchrotron Radiation Facility. The X-ray wavelength was 0.103 nm. Protein samples were dissolved in a buffer containing 15 mM Tris-HCl (pH 7.4), 200 mM NaCl. The concentration of samples is 0.5 mg/mL. Protein solutions were loaded into the silica cell and then gently refreshed with a syringe pump to prevent X-ray damage. To calculate the absolute intensity of protein,",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.072,
+                0.927,
+                0.177
+            ],
+            "angle": 0,
+            "content": "the empty cell and buffer were also measured at 37 °C. Two-dimensional (2D) diffraction patterns were collected by the Pilatus 2 M detector with a resolution of  \\( 1043 \\times 981 \\)  pixels of  \\( 172 \\mu m \\times 172 \\mu m \\) . Twenty sequential 2D images were collected with 0.5 s exposure time per frame. The 2D scattering patterns were then integrated into one-dimensional (1D) intensity curves by using Fit2D software from the European Synchrotron Radiation Facility. Frames with no radiation damage were used for further processing. The one-dimensional data were processed using ScÅtter and ATSAS software.",
+            "merge_prev": true
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.193,
+                0.614,
+                0.204
+            ],
+            "angle": 0,
+            "content": "MD simulations"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.205,
+                0.927,
+                0.411
+            ],
+            "angle": 0,
+            "content": "The structures of proteins with nucleic acids for simulations were predicted by AlphaFold3. Protein and a large number of water molecules were filled in a cubic box. Sixteen chlorine counter ions were added to keep the system neutral in charge. The CHARMM36m force field was used for the complex and the CHARMM-modified TIP3P model was chosen for water. The simulations were carried out at 310 K. After the 4000-step energy-minimization procedure, the systems were heated and equilibrated for 100 ps in the NVT ensemble and 500 ps in the NPT ensemble. The 100-ns production simulations were carried out at 1 atm with the proper periodic boundary condition, and the integration step was set to 2 fs. The covalent bonds with hydrogen atoms were constrained by the LINCS algorithm. Lennard-Jones interactions were truncated at 12 Å with a force-switching function from 10 Å to 12 Å. The electrostatic interactions were calculated using the particle mesh Ewald method with a cutoff of 12 Å on an ~1 Å grid with a fourth-order spline. The temperature and pressure of the system are controlled by the velocity rescaling thermostat and the Parrinello-Rahman algorithm, respectively. All MD simulations were performed using GROMACS 2020.4 software packages.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.427,
+                0.546,
+                0.438
+            ],
+            "angle": 0,
+            "content": "EMSA"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.439,
+                0.926,
+                0.52
+            ],
+            "angle": 0,
+            "content": "To examine the loading of gDNA onto proteins, proteins and 3'-end FAM-labeled guide were incubated in 20  \\( \\mu \\) L of reaction buffer containing 15 mM Tris-HCl (pH 7.4), 200 mM NaCl for 20 min. The concentrations of 3'-end FAM-labeled guide and protein were fixed as 1  \\( \\mu \\) M and 2  \\( \\mu \\) M, respectively. Then the samples were mixed with 5  \\( \\mu \\) L 5× loading buffer (Tris-HCl (pH 7.4), 25% glycerin, Bromophenol blue) and resolved by 12% native PAGE. Nucleic acids were visualized using Gel Doc \\( ^{TM} \\)  XR+.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.545,
+                0.662,
+                0.557
+            ],
+            "angle": 0,
+            "content": "ACKNOWLEDGEMENTS"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.558,
+                0.926,
+                0.661
+            ],
+            "angle": 0,
+            "content": "The authors acknowledge the Center for High-Performance Computing at Shanghai Jiao Tong University for computing resources. This work was supported by the National Natural Science Foundation of China (11974239; 62302291), the Innovation Program of Shanghai Municipal Education Commission (2019-01-07-00-02-E00076), Shanghai Jiao Tong University Scientific and Technological Innovation Funds (21X010200843), the Student Innovation Center at Shanghai Jiao Tong University, and Shanghai Artificial Intelligence Laboratory. L.Z. would like to thank Dr. Na Li from BL19U2 beamline of Shanghai Synchrotron Radiation Facility for the help with synchrotron X-ray measurements on No. h20pr0008.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.686,
+                0.683,
+                0.697
+            ],
+            "angle": 0,
+            "content": "AUTHOR CONTRIBUTIONS"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.698,
+                0.926,
+                0.756
+            ],
+            "angle": 0,
+            "content": "B. Zhou and L.Z. conceived the concept, designed the experiments, and wrote the original manuscript. B. Zhou, K.Y., and Y.T. developed the CPDiffusion. L.Z., B.W., and Q.L. performed the wet lab experiments. L.Z. performed MD simulations and structural analysis. B. Zhong conducted the bioinformatics analyses. B. Zhou, L.Z., P.L., and L.H. revised the manuscript.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.781,
+                0.644,
+                0.793
+            ],
+            "angle": 0,
+            "content": "DATA AVAILABILITY"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.502,
+                0.794,
+                0.888,
+                0.806
+            ],
+            "angle": 0,
+            "content": "All the data are presented in the main text and Supplementary information.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.832,
+                0.644,
+                0.843
+            ],
+            "angle": 0,
+            "content": "CODE AVAILABILITY"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.844,
+                0.925,
+                0.867
+            ],
+            "angle": 0,
+            "content": "The model implementation can be found at https://github.com/bzho3923/CPDiffusion.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.502,
+                0.893,
+                0.667,
+                0.905
+            ],
+            "angle": 0,
+            "content": "CONFLICT OF INTEREST"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.501,
+                0.906,
+                0.925,
+                0.93
+            ],
+            "angle": 0,
+            "content": "B. Zhou, L.Z., B.W., and L.H. are inventors on a provisional patent application related to the described work. The other authors declare no competing interests.",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.057,
+                0.95,
+                0.142,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.807,
+                0.949,
+                0.926,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.413,
+                0.041,
+                0.493,
+                0.052
+            ],
+            "angle": 0,
+            "content": "B. Zhou et al."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.038,
+                0.059,
+                0.057,
+                0.07
+            ],
+            "angle": 0,
+            "content": "12"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.073,
+                0.072,
+                0.266,
+                0.084
+            ],
+            "angle": 0,
+            "content": "ADDITIONAL INFORMATION"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.072,
+                0.088,
+                0.495,
+                0.11
+            ],
+            "angle": 0,
+            "content": "Supplementary information The online version contains supplementary material available at https://doi.org/10.1038/s41421-024-00728-2.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.072,
+                0.121,
+                0.493,
+                0.145
+            ],
+            "angle": 0,
+            "content": "Correspondence and requests for materials should be addressed to Lirong Zheng, Pietro Liò or Liang Hong.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.072,
+                0.155,
+                0.495,
+                0.178
+            ],
+            "angle": 0,
+            "content": "Publisher's note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.",
+            "merge_prev": false
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.074,
+                0.2,
+                0.162,
+                0.212
+            ],
+            "angle": 0,
+            "content": "REFERENCES"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.074,
+                0.215,
+                0.496,
+                0.908
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.078,
+                0.216,
+                0.494,
+                0.239
+            ],
+            "angle": 0,
+            "content": "1. Huang, P.-S., Boyken, S. E. & Baker, D. The coming of age of de novo protein design. Nature 537, 320–327 (2016)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.078,
+                0.24,
+                0.494,
+                0.261
+            ],
+            "angle": 0,
+            "content": "2. Pearce, R. & Zhang, Y. Deep learning techniques have significantly impacted protein structure prediction and protein design. Curr. Opin. Struct. Biol. 68, 194–207 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.079,
+                0.262,
+                0.494,
+                0.283
+            ],
+            "angle": 0,
+            "content": "3. Lu, H. et al. Machine learning-aided engineering of hydrolases for PET depolymerization. Nature 604, 662–667 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.08,
+                0.285,
+                0.494,
+                0.317
+            ],
+            "angle": 0,
+            "content": "4. Thean, D. G. et al. Machine learning-coupled combinatorial mutagenesis enables resource-efficient engineering of CRISPR-Cas9 genome editor activities. Nat. Commun. 13, 1–14 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.08,
+                0.318,
+                0.494,
+                0.34
+            ],
+            "angle": 0,
+            "content": "5. Tan, Y., Zhou, B., Zheng, L., Fan, G. & Hong, L. Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability. *Elife* 13, RP98033 (2024)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.08,
+                0.342,
+                0.494,
+                0.363
+            ],
+            "angle": 0,
+            "content": "6. Repecka, D. et al. Expanding functional protein sequence spaces using generative adversarial networks. Nat. Mach. Intell. 3, 324–333 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.08,
+                0.364,
+                0.494,
+                0.385
+            ],
+            "angle": 0,
+            "content": "7. Dauparas, J. et al. Robust deep learning-based protein sequence design using proteinmpnn. Science 378, 49–56 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.08,
+                0.387,
+                0.494,
+                0.408
+            ],
+            "angle": 0,
+            "content": "8. Madani, A. et al. Large language models generate functional protein sequences across diverse families. Nat. Biotechnol. 41, 1099–1106 (2023)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.08,
+                0.409,
+                0.494,
+                0.43
+            ],
+            "angle": 0,
+            "content": "9. Watson, J. L. et al. De novo design of protein structure and function with rfdiffusion. Nature 620, 1089–1100 (2023)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.432,
+                0.494,
+                0.465
+            ],
+            "angle": 0,
+            "content": "10. Sohl-Dickstein, J., Weiss, E., Maheswaranathan, N. & Ganguli, S. Deep unsupervised learning using nonequilibrium thermodynamics. In International Conference on Machine Learning, 2256–2265 (PMLR, 2015)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.466,
+                0.494,
+                0.488
+            ],
+            "angle": 0,
+            "content": "11. Ho, J., Jain, A. & Abbeel, P. Denoising diffusion probabilistic models. Adv. Neural Inf. Process. Syst. 33, 6840–6851 (2020)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.489,
+                0.494,
+                0.511
+            ],
+            "angle": 0,
+            "content": "12. Ramesh, A. et al. Zero-shot text-to-image generation. In International Conference on Machine Learning, 8821–8831 (PMLR, 2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.512,
+                0.494,
+                0.533
+            ],
+            "angle": 0,
+            "content": "13. Ho, J. et al. Video diffusion models. Advances in Neural Information Processing Systems 35, 8633–8646 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.534,
+                0.494,
+                0.567
+            ],
+            "angle": 0,
+            "content": "14. Lugmayr, A. et al. Repaint: inpainting using denoising diffusion probabilistic models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 11461–11471 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.568,
+                0.494,
+                0.601
+            ],
+            "angle": 0,
+            "content": "15. Yi, K., Zhou, B., Shen, Y., Lio, P. & Wang, Y. G. Graph denoising diffusion for inverse protein folding. In Thirty-seventh Conference on Neural Information Processing Systems (2023)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.602,
+                0.494,
+                0.635
+            ],
+            "angle": 0,
+            "content": "16. Corso, G., Stärk, H., Jing, B., Barzilay, R. & Jaakkola, T. S. Diffdock: diffusion steps, twists, and turns for molecular docking. In The Eleventh International Conference on Learning Representations (2023)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.636,
+                0.494,
+                0.658
+            ],
+            "angle": 0,
+            "content": "17. Vignac, C. et al. Digress: Discrete denoising diffusion for graph generation. In The Eleventh International Conference on Learning Representations (2023)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.659,
+                0.494,
+                0.692
+            ],
+            "angle": 0,
+            "content": "18. Hoogeboom, E., Satorras, V. G., Vignac, C. & Welling, M. Equivariant diffusion for molecule generation in 3D. In International Conference on Machine Learning, 8867–8887 (PMLR, 2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.693,
+                0.494,
+                0.714
+            ],
+            "angle": 0,
+            "content": "19. Gruver, N. et al. Protein design with guided discrete diffusion. Adv. Neural Inf. Process. Syst. 36 (2024)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.715,
+                0.494,
+                0.737
+            ],
+            "angle": 0,
+            "content": "20. Hegge, J. W., Swarts, D. C. & van der Oost, J. Prokaryotic argonaute proteins: novel genome-editing tools? Nat. Rev. Microbiol. 16, 5–11 (2018)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.738,
+                0.494,
+                0.771
+            ],
+            "angle": 0,
+            "content": "21. Song, J. et al. Highly specific enrichment of rare nucleic acid fractions using thermus thermophilus argonaute with applications in cancer diagnostics. Nucleic Acids Res. 48, e19 (2020)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.772,
+                0.494,
+                0.793
+            ],
+            "angle": 0,
+            "content": "22. Liu, Q. et al. Argonaute integrated single-tube pcr system enables supersensitive detection of rare mutations. Nucleic Acids Res. 49, e75 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.794,
+                0.494,
+                0.816
+            ],
+            "angle": 0,
+            "content": "23. Wang, F. et al. Pfago-based detection of sars-cov-2. Biosens. Bioelectron. 177, 112932 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.817,
+                0.494,
+                0.839
+            ],
+            "angle": 0,
+            "content": "24. Xun, G. et al. Argonaute with stepwise endonuclease activity promotes specific and multiplex nucleic acid detection. Bioresour. Bioprocess. 8, 1–12 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.84,
+                0.494,
+                0.862
+            ],
+            "angle": 0,
+            "content": "25. Graver, B. A., Chakravarty, N. & Solomon, K. V. Prokaryotic argonautes for in vivo biotechnology and molecular diagnostics. Trends Biotechnol. 42, 61–73 (2024)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.863,
+                0.494,
+                0.884
+            ],
+            "angle": 0,
+            "content": "26. Filius, M. et al. High-speed super-resolution imaging using protein-assisted dna-paint. Nano Lett. 20, 2264–2270 (2020)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.075,
+                0.885,
+                0.494,
+                0.907
+            ],
+            "angle": 0,
+            "content": "27. Chang, L. et al. Agofish: cost-effective in situ labelling of genomic loci based on dna-guided dttago protein. Nanoscale Horiz. 4, 918–923 (2019)."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.518,
+                0.072,
+                0.943,
+                0.731
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.073,
+                0.941,
+                0.107
+            ],
+            "angle": 0,
+            "content": "28. Toudji-Zouaz, A., Bertrand, V. & Barrišre, A. Imaging of native transcription and transcriptional dynamics in vivo using a tagged argonaute protein. Nucleic Acids Res. 49, e86 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.108,
+                0.941,
+                0.152
+            ],
+            "angle": 0,
+            "content": "29. Vaiskunaite, R., Vainauskas, J., Morris, J. J., Potapov, V. & Bitinaite, J. Programmable cleavage of linear double-stranded dna by combined action of argonaute cbago from clostridium butyricum and nuclease deficient recbc helicase from E. coli. Nucleic Acids Res. 50, 4616–4629 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.153,
+                0.941,
+                0.174
+            ],
+            "angle": 0,
+            "content": "30. Li, X. et al. Mesophilic argonaute-based isothermal detection of sars-cov-2. Front. Microbiol. 13, 957977 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.176,
+                0.941,
+                0.197
+            ],
+            "angle": 0,
+            "content": "31. Qin, Y., Li, Y. & Hu, Y. Emerging argonaute-based nucleic acid biosensors. Trends Biotechnol. 40, 910–914 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.198,
+                0.941,
+                0.242
+            ],
+            "angle": 0,
+            "content": "32. Kropocheva, E., Kuzmenko, A., Aravin, A. A., Esyunina, D. & Kulbachinskiy, A. A programmable pago nuclease with universal guide and target specificity from the mesophilic bacterium kurthia massiliensis. Nucleic Acids Res. 49, 4054–4065 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.244,
+                0.941,
+                0.266
+            ],
+            "angle": 0,
+            "content": "33. Swarts, D. C. et al. Argonaute of the archaeon pyrococcus furiosus is a dna-guided nuclease that targets cognate dna. Nucleic Acids Res. 43, 5120–5129 (2015)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.267,
+                0.941,
+                0.288
+            ],
+            "angle": 0,
+            "content": "34. Li, Y. et al. Comparison of crispr/cas and argonaute for nucleic acid tests. Trends Biotechnol. 41, 595–599 (2023)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.289,
+                0.941,
+                0.311
+            ],
+            "angle": 0,
+            "content": "35. Orengo, C. et al. CATH – a hierarchic classification of protein domain structures. Structure 5, 1093–1109 (1997)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.312,
+                0.941,
+                0.334
+            ],
+            "angle": 0,
+            "content": "36. Ingraham, J., Garg, V., Barzilay, R. & Jaakkola, T. Generative models for graph-based protein design. Adv. Neural Inf. Process. Syst. 32 (2019)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.335,
+                0.941,
+                0.356
+            ],
+            "angle": 0,
+            "content": "37. Ryazansky, S., Kulbachinskiy, A. & Aravin, A. A. The expanded universe of prokaryotic argonaute proteins. MBio 9, 10–1128 (2018)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.357,
+                0.941,
+                0.39
+            ],
+            "angle": 0,
+            "content": "38. Sheng, G. et al. Structure-based cleavage mechanism of thermus thermophilus argonaute dna guide strand-mediated dna target cleavage. Proc. Natl. Acad. Sci. USA 111, 652–657 (2014)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.392,
+                0.941,
+                0.413
+            ],
+            "angle": 0,
+            "content": "39. Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583–589 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.414,
+                0.941,
+                0.436
+            ],
+            "angle": 0,
+            "content": "40. Hegge, J. W. et al. Dna-guided DNA cleavage at moderate temperatures by clostridium butyricum argonaute. Nucleic Acids Res. 47, 5809–5821 (2019)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.437,
+                0.941,
+                0.458
+            ],
+            "angle": 0,
+            "content": "41. Rivas, F. V. et al. Purified argonaute2 and an sirna form recombinant human risc. Nat. Struct. Mol. Biol. 12, 340–349 (2005)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.46,
+                0.941,
+                0.481
+            ],
+            "angle": 0,
+            "content": "42. Wheeler, D. L. et al. Database resources of the national center for biotechnology information. Nucleic Acids Res. 36, D13–D21 (2007)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.482,
+                0.941,
+                0.504
+            ],
+            "angle": 0,
+            "content": "43. Liu, Y. et al. A programmable omnipotent argonaute nuclease from mesophilic bacteria kurthia massiliensis. Nucleic Acids Res. 49, 1597–1608 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.505,
+                0.941,
+                0.538
+            ],
+            "angle": 0,
+            "content": "44. Zheng, L. et al. Loosely-packed dynamical structures with partially-melted surface being the key for thermophilic argonaute proteins achieving high dna-cleavage activity. Nucleic Acids Res. 50, 7529–7544 (2022)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.539,
+                0.941,
+                0.561
+            ],
+            "angle": 0,
+            "content": "45. Lisitskaya, L., Aravin, A. A. & Kulbachinskiy, A. DNA interference and beyond: structure and functions of prokaryotic argonaute proteins. Nat. Commun. 9, 5165 (2018)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.562,
+                0.941,
+                0.583
+            ],
+            "angle": 0,
+            "content": "46. Shin, S. et al. Quantification of purified endogenous mirnas with high sensitivity and specificity. Nat. Commun. 11, 6033 (2020)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.584,
+                0.941,
+                0.606
+            ],
+            "angle": 0,
+            "content": "47. Satorras, V. G., Hoogeboom, E. & Welling, M. E(n) equivariant graph neural networks. In International Conference On Machine Learning, 9323–9332 (2021)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.607,
+                0.941,
+                0.629
+            ],
+            "angle": 0,
+            "content": "48. Edgar, R. C. Muscle: multiple sequence alignment with high accuracy and high throughput. Nucleic Acids Res. 32, 1792–1797 (2004)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.63,
+                0.941,
+                0.652
+            ],
+            "angle": 0,
+            "content": "49. Crooks, G. E., Hon, G., Chandonia, J.-M. & Brenner, S. E. Weblogo: a sequence logo generator. Genome Res. 14, 1188–1190 (2004)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.653,
+                0.941,
+                0.674
+            ],
+            "angle": 0,
+            "content": "50. Minh, B. Q. et al. Iq-tree 2: new models and efficient methods for phylogenetic inference in the genomic era. Mol. Biol. Evol. 37, 1530–1534 (2020)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.675,
+                0.941,
+                0.697
+            ],
+            "angle": 0,
+            "content": "51. Sun, Z. Z. et al. Protocols for implementing an Escherichia coli based TX-TL cell-free expression system for synthetic biology. J. Vis. Exp. 79, e50762 (2013)."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.52,
+                0.698,
+                0.941,
+                0.73
+            ],
+            "angle": 0,
+            "content": "52. Zheng, L. et al. Mn 2+-induced structural flexibility enhances the entire catalytic cycle and the cleavage of mismatches in prokaryotic argonaute proteins. Chem. Sci. 15, 5612–5626 (2024)."
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.52,
+                0.754,
+                0.594,
+                0.775
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.601,
+                0.754,
+                0.941,
+                0.775
+            ],
+            "angle": 0,
+            "content": "Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing,",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.518,
+                0.776,
+                0.942,
+                0.879
+            ],
+            "angle": 0,
+            "content": "adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article's Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article's Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.",
+            "merge_prev": false
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.52,
+                0.9,
+                0.631,
+                0.911
+            ],
+            "angle": 0,
+            "content": "© The Author(s) 2024",
+            "merge_prev": false
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.073,
+                0.949,
+                0.192,
+                0.961
+            ],
+            "angle": 0,
+            "content": "SPRINGER NATURE"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.858,
+                0.949,
+                0.941,
+                0.962
+            ],
+            "angle": 0,
+            "content": "Cell Discovery"
+        }
+    ]
+]

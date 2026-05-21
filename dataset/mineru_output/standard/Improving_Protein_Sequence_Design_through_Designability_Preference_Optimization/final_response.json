@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "8816f907948d84fade9d11398760cb39",
+  "data": {
+    "batch_id": "2cfb702b-6731-4da0-bdbd-d52637e322dc",
+    "extract_result": [
+      {
+        "data_id": "Improving_Protein_Sequence_Design_through_Designability_Preference_Optimization",
+        "file_name": "Improving Protein Sequence Design through Designability Preference Optimization.pdf",
+        "state": "done",
+        "err_msg": "",
+        "full_zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-05-21/e29a737c-f6f6-4863-b761-c79527905398.zip"
+      }
+    ]
+  }
+}

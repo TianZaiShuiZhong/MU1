@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "bfb72d4a0d267abd38447947a992264b",
+  "data": {
+    "batch_id": "ece6eb23-7d14-4bc3-b6a7-13212b32772a",
+    "extract_result": [
+      {
+        "data_id": "Nature_2023,_De_novo_design_of_luciferases",
+        "file_name": "Nature 2023, De novo design of luciferases.pdf",
+        "state": "done",
+        "err_msg": "",
+        "full_zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-05-21/cb15841a-804d-4f74-947b-5f1cf0ec8d19.zip"
+      }
+    ]
+  }
+}

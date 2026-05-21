@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "540faffba34a056bc41503417d5a3ee1",
+  "data": {
+    "batch_id": "f012ab57-4e6a-4796-9b97-e3f2b0026bed",
+    "extract_result": [
+      {
+        "data_id": "A_conditional_protein_diffusion_model_generates_artificial_programmab_a471a48f42",
+        "file_name": "A conditional protein diffusion model generates artificial programmable endonuclease sequences with enhanced activity.pdf",
+        "state": "done",
+        "err_msg": "",
+        "full_zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-05-21/b9fb017e-c16b-4a89-ba8f-8edc04dc9355.zip"
+      }
+    ]
+  }
+}

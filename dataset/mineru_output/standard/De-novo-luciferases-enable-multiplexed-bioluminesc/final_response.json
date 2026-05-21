@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "dc376c7f52d1fcf256b7473b8cbe912e",
+  "data": {
+    "batch_id": "dee60f11-0fda-42e3-94bb-b0ac512e9181",
+    "extract_result": [
+      {
+        "data_id": "De-novo-luciferases-enable-multiplexed-bioluminesc",
+        "file_name": "De-novo-luciferases-enable-multiplexed-bioluminesc.pdf",
+        "state": "done",
+        "err_msg": "",
+        "full_zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-05-21/c7a2954f-0adf-410f-93ff-4b09aef726fd.zip"
+      }
+    ]
+  }
+}

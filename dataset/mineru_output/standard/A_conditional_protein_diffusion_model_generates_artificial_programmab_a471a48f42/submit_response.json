@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "a27327cf2c5b0a2130e1158508f7b336",
+  "data": {
+    "batch_id": "f012ab57-4e6a-4796-9b97-e3f2b0026bed",
+    "file_urls": [
+      "<redacted>"
+    ]
+  }
+}
