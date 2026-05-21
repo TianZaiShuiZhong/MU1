@@ -1,4 +1,5 @@
 # LuxAlign-Align-1K
+GitHub：https://github.com/TianZaiShuiZhong/MU1
 
 LuxAlign-Align-1K 是一个面向 **赛道一：语料筑基·AGI4S 前沿语料赛道** 的 Sci-Align 科学对齐数据集项目。项目围绕人工荧光素酶 LuxSit / LuxSit-i 的论文材料，构建文本、图注、表格、实验指标、突变信息和蛋白功能之间的结构化对齐样本，用于支持大模型的跨模态科学理解、检索增强和结构化科学事实抽取。
 
