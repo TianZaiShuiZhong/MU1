@@ -88,4 +88,4 @@ python scripts/validate_dataset.py
 - 枚举字段是否符合 schema
 - `sample_id` 是否重复
 
-当前 110 条样例数据应通过校验。其中 `expand_luxalign_samples.py` 负责主论文样例扩展，`expand_source_paper_samples.py` 负责 5 篇扩展论文样例补充，`enrich_traceability.py` 会把 MinerU `content_list.json` 中的 `img_path`、`bbox`、`table_body` 等字段回填到可定位样本，便于评审复查图表证据。
+当前 110 条主样例数据应通过校验。其中 `expand_luxalign_samples.py` 负责主论文样例扩展，`expand_source_paper_samples.py` 负责 5 篇扩展论文样例补充，`enrich_traceability.py` 会把 MinerU `content_list.json` 中的 `img_path`、`bbox`、`table_body` 等字段回填到可定位样本，便于评审复查图表证据。`dataset/sciverse_candidate_samples.jsonl` 仅作为候选池，不纳入严格 MinerU 主提交集。

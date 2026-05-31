@@ -3,7 +3,7 @@ GitHub：https://github.com/TianZaiShuiZhong/MU1
 
 LuxAlign-Align-1K 是一个面向 **赛道一：语料筑基·AGI4S 前沿语料赛道** 的 Sci-Align 科学对齐数据集项目。项目围绕人工荧光素酶 LuxSit / LuxSit-i 的论文材料，构建文本、图注、表格、实验指标、突变信息和蛋白功能之间的结构化对齐样本，用于支持大模型的跨模态科学理解、检索增强和结构化科学事实抽取。
 
-当前仓库为可复现的提交底稿与样例数据包：已完成 110 条代表性对齐样本、数据 schema、技术报告、MinerU 标准 API 实跑流程、多论文扩展样本和产物清单。后续可继续扩展到 1K 规模。
+当前仓库为可复现的提交底稿与样例数据包：已完成 110 条代表性对齐样本（全部来自 MinerU 工具链产物）、数据 schema、技术报告、MinerU 标准 API 实跑流程和产物清单。后续可继续扩展到 1K 规模。
 
 ## 项目定位
 
@@ -30,7 +30,7 @@ LuxAlign-Align-1K 是一个面向 **赛道一：语料筑基·AGI4S 前沿语料
 
 ## 数据内容
 
-当前样例数据包含 110 条真实论文来源的 Sci-Align 对齐记录，覆盖以下类型：
+当前主样例数据包含 110 条 Sci-Align 对齐记录（全部来自论文 + MinerU 抽取产物），覆盖以下类型：
 
 - `object_goal_alignment`：科学对象与研究目标对齐
 - `method_result_alignment`：计算/实验方法与结果对齐
@@ -80,6 +80,8 @@ docs/source_papers_mineru_summary.md
 dataset/mineru_output/luxalign_source_papers_mineru_results.jsonl
 ```
 
+补充说明：`dataset/sciverse_candidate_samples.jsonl` 为 Sciverse 检索得到的候选样例池（`needs_review`），不纳入当前严格 MinerU 主样例提交集。
+
 ## 目录结构
 
 ```text
@@ -87,8 +89,9 @@ dataset/mineru_output/luxalign_source_papers_mineru_results.jsonl
 ├── dataset/                                      # 数据集、原始论文和 MinerU 抽取产物
 │   ├── Nature 2023, De novo design of luciferases.pdf  # LuxSit 主论文 PDF
 │   ├── source_papers/                            # 5 篇扩展论文 PDF
-│   ├── sci_align_luxsit_samples.json             # 110 条样例数据的 JSON 版本
-│   ├── sci_align_luxsit_samples.jsonl            # 110 条样例数据的 JSONL 主文件
+│   ├── sci_align_luxsit_samples.json             # 110 条样例数据的 JSON 版本（主提交集）
+│   ├── sci_align_luxsit_samples.jsonl            # 110 条样例数据的 JSONL 主文件（主提交集）
+│   ├── sciverse_candidate_samples.jsonl          # Sciverse 检索候选样例池（不计入主提交）
 │   ├── sci_align_luxsit_schema.json              # 样本字段与枚举约束 schema
 │   ├── mineru_output/                            # MinerU API 实跑输出
 │       ├── luxalign_auto_mineru_results.jsonl    # LuxSit 主论文 MinerU 运行清单
@@ -221,7 +224,7 @@ dataset/sci_align_luxsit_schema.json
 
 已完成：
 
-- 110 条代表性 Sci-Align 样例数据
+- 110 条代表性 Sci-Align 样例数据（全部来自 MinerU 工具链产物）
 - JSON 与 JSONL 两种数据格式
 - JSON Schema
 - 原始论文 PDF 样例
